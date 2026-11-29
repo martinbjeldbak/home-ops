@@ -10,9 +10,9 @@ spec:
   name: dawarich_development
   owner: dawarich
   extensions:
-    # Pinned to the version the extension image ships, so the major upgrade
-    # makes the operator run `ALTER EXTENSION postgis UPDATE TO '3.7.0'`. That
-    # has to land before the app connects, since PostGIS refuses to load when
-    # the installed version and the available control file disagree.
+    # Declared without a version on purpose. PostGIS only ships `--ANY` upgrade
+    # scripts, but the operator issues `ALTER EXTENSION ... UPDATE TO <version>`,
+    # which PostGIS cannot resolve, so pinning a version leaves the Database
+    # resource failed. Unversioned, the installation follows whatever the
+    # mounted extension image provides.
     - name: postgis
-      version: "3.7.0"
