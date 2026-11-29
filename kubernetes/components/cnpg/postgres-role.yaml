@@ -1,36 +1,4 @@
 ---
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/generators.external-secrets.io/password_v1alpha1.json
-apiVersion: generators.external-secrets.io/v1alpha1
-kind: Password
-metadata:
-  name: ${APP}-postgres
-spec:
-  length: 64
-  symbols: 0
-  noUpper: false
-  allowRepeat: true
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
-  name: ${APP}-postgres-runtime
-spec:
-  refreshPolicy: CreatedOnce
-  target:
-    name: ${APP}-postgres-runtime
-    template:
-      type: kubernetes.io/basic-auth
-      data:
-        username: ${APP}_app
-        password: "{{ .password }}"
-        uri: "postgres://${APP}_app:{{ .password }}@${APP}-postgres-rw:5432/${CNPG_DATABASE}?sslmode=require&connect_timeout=10"
-  dataFrom:
-    - sourceRef:
-        generatorRef:
-          kind: Password
-          name: ${APP}-postgres
----
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret

@@ -3,11 +3,11 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: DatabaseRole
 metadata:
-  name: ${APP}-app
+  name: ${APP}-owner
 spec:
   cluster:
     name: ${APP}-postgres
-  name: ${APP}_app
+  name: ${CNPG_OWNER:=app}
   login: true
   passwordSecret:
-    name: ${APP}-postgres-runtime
+    name: ${APP}-postgres-owner
