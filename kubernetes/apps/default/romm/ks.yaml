@@ -6,7 +6,7 @@ metadata:
   name: romm
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
     # - ../../../../components/zeroscaler
   dependsOn:
     - name: rook-ceph-cluster
@@ -20,6 +20,7 @@ spec:
   postBuild:
     substitute:
       APP: romm
+      KOPIUR_CLAIM: data
       KOPIUR_CAPACITY: 50Gi
       KOPIUR_CACHE_CAPACITY: 50Gi
   prune: true

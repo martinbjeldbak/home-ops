@@ -6,7 +6,7 @@ metadata:
   name: paperless
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
@@ -19,6 +19,7 @@ spec:
   postBuild:
     substitute:
       APP: paperless
+      KOPIUR_CLAIM: data
       KOPIUR_CAPACITY: 5Gi
   prune: true
   sourceRef:

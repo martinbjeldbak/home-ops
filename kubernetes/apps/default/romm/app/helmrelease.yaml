@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       romm:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -74,6 +75,22 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: false
               capabilities: { drop: ["ALL"] }
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 50Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /romm/resources
+                  subPath: resources
+                - path: /romm/assets
+                  subPath: assets
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -93,15 +110,6 @@ spec:
           - name: envoy-internal
             namespace: network
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        advancedMounts:
-          romm:
-            app:
-              - subPath: resources
-                path: /romm/resources
-              - subPath: assets
-                path: /romm/assets
       config:
         type: configMap
         name: romm-configmap

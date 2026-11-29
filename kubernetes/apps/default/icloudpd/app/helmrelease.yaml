@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       icloudpd:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -49,6 +50,19 @@ spec:
             resources:
               requests:
                 cpu: 10m
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config-cache
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /root/.pyicloud
     defaultPodOptions:
       securityContext:
         runAsNonRoot: false
@@ -72,7 +86,3 @@ spec:
         type: nfs
         server: alderaan.internal
         path: /volume1/Photos/N/icloudpd
-      config-cache:
-        existingClaim: "{{ .Release.Name }}-cache"
-        globalMounts:
-          - path: /root/.pyicloud

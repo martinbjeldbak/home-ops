@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       syncthing:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -42,6 +43,19 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: { drop: ["ALL"] }
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 15Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /var/syncthing
     defaultPodOptions:
       securityContext:
         runAsNonRoot: false
@@ -80,10 +94,6 @@ spec:
               - name: syncthing-app
                 port: *port
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /var/syncthing
       data:
         type: nfs
         server: alderaan.internal

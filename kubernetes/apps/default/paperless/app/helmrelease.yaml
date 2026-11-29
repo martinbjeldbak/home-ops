@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       paperless:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -89,6 +90,22 @@ spec:
             securityContext:
               runAsUser: 65534
               runAsGroup: 65534
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /usr/src/paperless/data
+                  subPath: data
+                - path: /usr/src/paperless/media
+                  subPath: media
     defaultPodOptions:
       securityContext:
         runAsNonRoot: false
@@ -108,15 +125,6 @@ spec:
           - name: envoy-internal
             namespace: network
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        advancedMounts:
-          paperless:
-            app:
-              - path: /usr/src/paperless/data
-                subPath: data
-              - path: /usr/src/paperless/media
-                subPath: media
       consumption:
         type: nfs
         server: alderaan.internal

@@ -15,9 +15,9 @@ spec:
   values:
     controllers:
       dawarich:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
-        strategy: Recreate
         containers:
           app:
             image:
@@ -96,6 +96,24 @@ spec:
               allowPrivilegeEscalation: false
               capabilities: { drop: ["ALL"] }
               readOnlyRootFilesystem: true
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /var/app/public
+                  subPath: public
+                - path: /var/app/storage
+                  subPath: storage
+                - path: /dawarich_db_data
+                  subPath: dawarich_db_data
     service:
       app:
         ports:
@@ -109,15 +127,6 @@ spec:
           - name: envoy-external
             namespace: network
     persistence:
-      data:
-        existingClaim: dawarich
-        globalMounts:
-          - path: /var/app/public
-            subPath: public
-          - path: /var/app/storage
-            subPath: storage
-          - path: /dawarich_db_data
-            subPath: dawarich_db_data
       tmp:
         type: emptyDir
         medium: Memory
