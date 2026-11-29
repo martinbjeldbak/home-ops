@@ -23,6 +23,7 @@ spec:
               USERMAP_UID: 1000
               USERMAP_GID: 1000
               PAPERLESS_URL: "https://{{ .Release.Name }}.martinbjeldbak.com"
+              PAPERLESS_ALLOWED_HOSTS: "{{ .Release.Name }}.martinbjeldbak.com,{{ .Release.Name }}.default.svc.cluster.local"
               PAPERLESS_TIME_ZONE: Australia/Sydney
               PAPERLESS_OCR_LANGUAGES: dan
               PAPERLESS_OCR_LANGUAGE: dan+eng
