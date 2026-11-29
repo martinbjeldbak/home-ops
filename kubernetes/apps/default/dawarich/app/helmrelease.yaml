@@ -74,7 +74,6 @@ spec:
                 cpu: "250m"
               limits:
                 memory: "3Gi"
-                cpu: "2000m"
             probes:
               liveness: &probe
                 enabled: true
