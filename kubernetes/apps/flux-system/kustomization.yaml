@@ -4,11 +4,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: flux-system
 
-components:
-  - ../../components/alerts
-
 resources:
   - ./namespace.yaml
   - ./artifactgenerator.yaml
+  - ./notifications/ks.yaml
   - ./flux-operator/ks.yaml
   - ./konflate/ks.yaml

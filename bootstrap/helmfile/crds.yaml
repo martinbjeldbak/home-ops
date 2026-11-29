@@ -28,13 +28,13 @@ releases:
     namespace: network
 
   - name: grafana
-    namespace: observability
+    namespace: o11y
 
   - name: kopiur
     namespace: kopiur-system
 
-  - name: kube-prometheus-stack
-    namespace: observability
+  - name: prometheus-operator-crds
+    namespace: o11y
 
   - name: snapshot-controller
     namespace: kube-system

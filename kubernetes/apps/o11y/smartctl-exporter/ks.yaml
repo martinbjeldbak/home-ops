@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: smartctl-exporter
+spec:
+  interval: 1h
+  path: ./kubernetes/apps/o11y/smartctl-exporter/app
+  prune: true
+  retryInterval: 2m
+  sourceRef:
+    kind: ExternalArtifact
+    name: smartctl-exporter
+    namespace: flux-system
+  targetNamespace: o11y
+  timeout: 5m
