@@ -31,7 +31,7 @@ spec:
               PAPERLESS_DBENGINE: postgresql
               PAPERLESS_DBHOST: "{{ .Release.Name }}-postgres-rw"
               PAPERLESS_DBNAME: "{{ .Release.Name }}"
-              PAPERLESS_DBUSER: "{{ .Release.Name }}_app"
+              PAPERLESS_DBUSER: "{{ .Release.Name }}"
               PAPERLESS_DISABLE_REGULAR_LOGIN: true
               PAPERLESS_CONSUMPTION_DIR: /library/consume
               PAPERLESS_CONSUMER_POLLING_INTERVAL: 60
@@ -51,7 +51,7 @@ spec:
               PAPERLESS_DBPASS:
                 valueFrom:
                   secretKeyRef:
-                    name: paperless-postgres-runtime
+                    name: paperless-postgres-owner
                     key: password
             envFrom:
               - secretRef:
