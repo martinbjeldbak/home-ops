@@ -5,19 +5,12 @@ kind: Kustomization
 metadata:
   name: tautulli
 spec:
-  components:
-    - ../../../../components/kopiur/backup
-    # - ../../../../components/zeroscaler
+  # - ../../../../components/zeroscaler
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
   interval: 1h
   path: ./kubernetes/apps/default/tautulli/app
-  postBuild:
-    substitute:
-      APP: tautulli
-      KOPIUR_CAPACITY: 5Gi
-      KOPIUR_CACHE_CAPACITY: 5Gi
   prune: true
   retryInterval: 2m
   sourceRef:

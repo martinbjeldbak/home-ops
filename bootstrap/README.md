@@ -76,9 +76,10 @@ Bootstrap itself restores no application data; that happens declaratively
 once Flux takes over, via [Kopiur](https://github.com/home-operations/kopiur)
 (deployed from [kubernetes/apps/kopiur-system/](../kubernetes/apps/kopiur-system/)).
 
-Apps that opt into the `kopiur/backup` component get a PVC whose
-`spec.dataSourceRef` points at a Kopiur `Restore` with `target.populator: {}`
-(see [kubernetes/components/kopiur/backup/](../kubernetes/components/kopiur/backup/)).
+Apps that opt into the `kopiur/statefulset` component get a
+`volumeClaimTemplates` entry whose `dataSourceRef` points at a Kopiur
+`Restore` with `target.populator: {}`
+(see [kubernetes/components/kopiur/statefulset/](../kubernetes/components/kopiur/statefulset/)).
 That makes the `Restore` a
 passive volume-populator source: when Flux applies the app on a fresh
 cluster, the PVC is provisioned by restoring the latest snapshot for the
