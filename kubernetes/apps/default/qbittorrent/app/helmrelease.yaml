@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       qbittorrent:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -73,6 +74,17 @@ spec:
                 memory: 64Mi
               limits:
                 memory: 256Mi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 2Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
     defaultPodOptions:
       # k8s-2 can't pass tagged-VLAN macvlan traffic (version-independent fault, unresolved);
       # keep macvlan workloads off it.
@@ -117,8 +129,6 @@ spec:
             [qbittorrent]
             addr = "http://localhost:80"
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
       config-file:
         type: configMap
         name: "{{ .Release.Name }}"

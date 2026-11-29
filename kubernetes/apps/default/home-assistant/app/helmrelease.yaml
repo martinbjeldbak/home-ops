@@ -16,6 +16,7 @@ spec:
   values:
     controllers:
       home-assistant:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -59,6 +60,17 @@ spec:
                 memory: 1.25Gi
               limits:
                 memory: 4Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 10Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
     defaultPodOptions:
       affinity:
         nodeAffinity:
@@ -105,8 +117,6 @@ spec:
           - name: envoy-external
             namespace: network
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
       config-cache:
         existingClaim: "{{ .Release.Name }}-cache"
         globalMounts:

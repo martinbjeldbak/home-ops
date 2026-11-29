@@ -6,7 +6,7 @@ metadata:
   name: home-assistant
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: multus-networks
       namespace: kube-system
@@ -34,8 +34,6 @@ kind: Kustomization
 metadata:
   name: home-assistant-mcp
 spec:
-  components:
-    - ../../../../components/kopiur/backup
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
@@ -44,8 +42,6 @@ spec:
   postBuild:
     substitute:
       APP: home-assistant-mcp
-      KOPIUR_CAPACITY: 1Gi
-      KOPIUR_CACHE_CAPACITY: 1Gi
   prune: true
   retryInterval: 2m
   sourceRef:
