@@ -19,6 +19,7 @@ spec:
   values:
     controllers:
       photon:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -55,6 +56,19 @@ spec:
                 memory: 2.5Gi
               limits:
                 memory: 10Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 150Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /photon/data
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -68,9 +82,5 @@ spec:
           http:
             port: *port
     persistence:
-      data:
-        existingClaim: photon-data
-        globalMounts:
-          - path: /photon/data
       tmp:
         type: emptyDir

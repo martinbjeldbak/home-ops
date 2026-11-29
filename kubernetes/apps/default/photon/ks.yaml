@@ -6,11 +6,18 @@ metadata:
   name: photon
   namespace: default
 spec:
+  components:
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
   interval: 1h
   path: ./kubernetes/apps/default/photon/app
+  postBuild:
+    substitute:
+      APP: photon
+      KOPIUR_CLAIM: data
+      KOPIUR_CAPACITY: 150Gi
   prune: true
   retryInterval: 2m
   sourceRef:
