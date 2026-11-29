@@ -5,9 +5,12 @@ kind: HelmRelease
 metadata:
   name: local-path-provisioner
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: local-path-provisioner
+    spec:
+      url: oci://ghcr.io/rancher/local-path-provisioner/charts/local-path-provisioner
+      ref:
+        tag: 0.0.37
   interval: 1h
   values:
     storageClass:

@@ -6,4 +6,3 @@ resources:
   - ./envoy.yaml
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml

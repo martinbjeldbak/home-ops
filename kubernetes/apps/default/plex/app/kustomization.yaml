@@ -5,6 +5,5 @@ kind: Kustomization
 resources:
   - ./backendtrafficpolicy.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml
   - ./prometheusrule.yaml
   - ./resourceclaimtemplate.yaml
