@@ -139,6 +139,8 @@ spec:
           - name: envoy-external
             namespace: network
     persistence:
+      # /tmp stays memory-backed: a directory-backed emptyDir lacks the sticky
+      # bit, and Ruby's Dir.tmpdir rejects /tmp as unsafe without it.
       tmp:
         type: emptyDir
         medium: Memory
@@ -146,6 +148,11 @@ spec:
         globalMounts:
           - path: /tmp
             subPath: tmp
+      # Imports and exports are unpacked here, so this belongs on disk: on the
+      # memory volume above a large import counts against the pod's limit.
+      app-tmp:
+        type: emptyDir
+        globalMounts:
           - path: /var/app/tmp
             subPath: app
       watched:
