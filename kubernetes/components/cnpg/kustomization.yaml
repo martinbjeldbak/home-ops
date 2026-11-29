@@ -10,5 +10,3 @@ resources:
   - ./podmonitor.yaml
   - ./postgres-role.yaml
   - ./scheduledbackup.yaml
-components:
-  - ./grants
