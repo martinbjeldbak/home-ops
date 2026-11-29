@@ -41,6 +41,7 @@ metadata:
 spec:
   components:
     - ../../../../components/cnpg
+    - ../../../../components/cnpg/postgis
   dependsOn:
     - name: cloudnative-pg-catalog
       namespace: cnpg-system
@@ -54,7 +55,7 @@ spec:
     substitute:
       APP: dawarich
       CNPG_CAPACITY: 10Gi
-      CNPG_MAJOR: "18"
+      CNPG_MAJOR: "19"
   prune: true
   retryInterval: 2m
   sourceRef:
