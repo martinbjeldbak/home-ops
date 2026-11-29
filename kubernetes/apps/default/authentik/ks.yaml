@@ -47,8 +47,6 @@ spec:
     substitute:
       APP: authentik
       CNPG_CAPACITY: 10Gi
-      CNPG_DATABASE: authentik
-      CNPG_OWNER: authentik
       CNPG_MAJOR: "19"
   prune: true
   retryInterval: 2m

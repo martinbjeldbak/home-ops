@@ -53,8 +53,6 @@ spec:
     substitute:
       APP: dawarich
       CNPG_CAPACITY: 10Gi
-      CNPG_DATABASE: dawarich_development
-      CNPG_OWNER: dawarich
       CNPG_MAJOR: "18"
   prune: true
   retryInterval: 2m
