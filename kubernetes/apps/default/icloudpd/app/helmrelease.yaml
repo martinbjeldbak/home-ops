@@ -57,10 +57,6 @@ spec:
               accessMode: ReadWriteOnce
               size: 1Gi
               storageClass: ceph-block
-              dataSourceRef:
-                apiGroup: kopiur.home-operations.com
-                kind: Restore
-                name: "{{ .Release.Name }}"
               globalMounts:
                 - path: /root/.pyicloud
     defaultPodOptions:
