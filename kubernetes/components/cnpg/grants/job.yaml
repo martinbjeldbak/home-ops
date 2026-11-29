@@ -25,12 +25,16 @@ spec:
               value: ${APP}-postgres-rw
             - name: PGDATABASE
               value: ${CNPG_DATABASE}
+            # enableSuperuserAccess is false, so the operator never sets a
+            # password on the postgres role; the owner role is the highest
+            # privilege that can actually authenticate. It owns every restored
+            # object, which is exactly what makes it able to grant on them.
             - name: PGUSER
-              value: postgres
+              value: ${CNPG_OWNER:=app}
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: ${APP}-pg-superuser-secret
+                  name: ${APP}-postgres-owner
                   key: password
             - name: APP_ROLE
               value: ${APP}_app
