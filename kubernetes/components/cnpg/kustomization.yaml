@@ -8,5 +8,4 @@ resources:
   - ./externalsecret.yaml
   - ./objectstore.yaml
   - ./podmonitor.yaml
-  - ./postgres-role.yaml
   - ./scheduledbackup.yaml
