@@ -6,7 +6,6 @@ resources:
   - ./externalsecret.yaml
   - ./helmrelease.yaml
   - ./pvc.yaml
-  - ./ocirepository.yaml
 configMapGenerator:
   - name: plex-trakt-sync-configmap
     files:

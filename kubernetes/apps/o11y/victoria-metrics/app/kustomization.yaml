@@ -7,7 +7,6 @@ resources:
   - ./glasshouse-dashboard.yaml
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml
   - ./restore.yaml
   - ./scrapeconfig.yaml
   - ./snapshotpolicy.yaml

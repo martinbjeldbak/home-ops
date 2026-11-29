@@ -6,9 +6,12 @@ metadata:
   name: immich
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: immich
+    spec:
+      url: oci://ghcr.io/immich-app/immich-charts/immich
+      ref:
+        tag: 0.13.4
   install:
     remediation:
       retries: 3
