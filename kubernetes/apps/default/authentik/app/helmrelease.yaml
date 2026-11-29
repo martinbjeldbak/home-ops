@@ -37,7 +37,7 @@ spec:
       volumes:
         - name: postgres-creds
           secret:
-            # ${APP}_app role, not the owner: the owner runs migrations
+            # The owner role: authentik migrates its own schema at startup
             secretName: authentik-postgres-owner
         - name: media
           persistentVolumeClaim:
@@ -69,7 +69,7 @@ spec:
       volumes:
         - name: postgres-creds
           secret:
-            # ${APP}_app role, not the owner: the owner runs migrations
+            # The owner role: authentik migrates its own schema at startup
             secretName: authentik-postgres-owner
       volumeMounts:
         - name: postgres-creds
