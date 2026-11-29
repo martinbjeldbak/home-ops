@@ -46,8 +46,6 @@ spec:
     substitute:
       APP: immich
       CNPG_CAPACITY: 5Gi
-      CNPG_DATABASE: immich
-      CNPG_OWNER: immich
       CNPG_MAJOR: "19"
   prune: true
   sourceRef:

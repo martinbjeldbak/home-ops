@@ -48,8 +48,6 @@ spec:
     substitute:
       APP: paperless
       CNPG_CAPACITY: 10Gi
-      CNPG_DATABASE: paperless
-      CNPG_OWNER: paperless
       CNPG_MAJOR: "19"
   prune: true
   retryInterval: 2m

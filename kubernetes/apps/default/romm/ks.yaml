@@ -50,8 +50,6 @@ spec:
     substitute:
       APP: romm
       CNPG_CAPACITY: 10Gi
-      CNPG_DATABASE: romm
-      CNPG_OWNER: romm
       CNPG_MAJOR: "19"
   prune: true
   retryInterval: 2m
