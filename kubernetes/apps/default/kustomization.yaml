@@ -26,7 +26,6 @@ resources:
   - ./icloudpd/ks.yaml
   - ./immich/ks.yaml
   - ./karakeep/ks.yaml
-  - ./memini/ks.yaml
   - ./paperless/ks.yaml
   - ./peanut/ks.yaml
   - ./photon/ks.yaml
