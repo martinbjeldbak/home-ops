@@ -20,7 +20,7 @@ spec:
       KOPIUR_CACHE_CAPACITY: 70Gi
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: radarr
     namespace: flux-system
   targetNamespace: default

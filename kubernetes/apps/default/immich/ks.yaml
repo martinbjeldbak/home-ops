@@ -17,8 +17,8 @@ spec:
   path: ./kubernetes/apps/default/immich/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: immich
     namespace: flux-system
   targetNamespace: default
 
@@ -44,8 +44,8 @@ spec:
       APP: immich
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: immich
     namespace: flux-system
   targetNamespace: default
   wait: true
@@ -69,8 +69,8 @@ spec:
       APP: immich
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: immich
     namespace: flux-system
   targetNamespace: default
   wait: true

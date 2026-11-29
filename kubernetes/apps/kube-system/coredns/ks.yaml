@@ -10,8 +10,8 @@ spec:
   prune: false
   retryInterval: 2m
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: coredns
     namespace: flux-system
   targetNamespace: kube-system
   timeout: 5m

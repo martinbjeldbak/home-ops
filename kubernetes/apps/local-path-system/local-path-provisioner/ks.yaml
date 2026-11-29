@@ -9,8 +9,8 @@ spec:
   path: ./kubernetes/apps/local-path-system/local-path-provisioner/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: local-path-provisioner
     namespace: flux-system
   targetNamespace: local-path-system
   wait: true

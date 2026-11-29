@@ -19,7 +19,7 @@ spec:
       KOPIUR_CACHE_CAPACITY: 5Gi
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: atuin
     namespace: flux-system
   targetNamespace: default

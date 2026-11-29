@@ -15,8 +15,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: silence-operator
     namespace: flux-system
   targetNamespace: observability
   timeout: 5m
@@ -35,8 +35,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: silence-operator
     namespace: flux-system
   targetNamespace: observability
   timeout: 5m

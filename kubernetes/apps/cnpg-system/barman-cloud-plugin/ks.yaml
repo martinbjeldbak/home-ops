@@ -15,8 +15,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: barman-cloud-plugin
     namespace: flux-system
   targetNamespace: cnpg-system
   timeout: 5m
