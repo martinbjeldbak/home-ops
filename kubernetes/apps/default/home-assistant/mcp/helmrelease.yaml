@@ -86,7 +86,10 @@ spec:
           - name: envoy-internal
             namespace: network
     persistence:
+      # Stateless, as upstream: the MCP server rebuilds its config from the
+      # Home Assistant API, so the claim it used to mount is unnecessary.
       config:
-        existingClaim: "{{ .Release.Name }}"
+        type: emptyDir
+        sizeLimit: 1Gi
         globalMounts:
           - path: *configDir

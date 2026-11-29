@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       atuin:
+        type: statefulset
         containers:
           app:
             image:
@@ -60,6 +61,17 @@ spec:
                 cpu: 10m
               limits:
                 memory: 256Mi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -85,6 +97,3 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: network
-    persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
