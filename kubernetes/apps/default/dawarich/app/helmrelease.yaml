@@ -114,6 +114,18 @@ spec:
                   subPath: storage
                 - path: /dawarich_db_data
                   subPath: dawarich_db_data
+    defaultPodOptions:
+      # The image declares no USER, so it runs as root and cannot rewrite
+      # /var/app/public assets that the backup restored as 1000:1000.
+      # fsGroup makes the claim group-writable on first mount.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
     service:
       app:
         ports:
