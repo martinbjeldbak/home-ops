@@ -22,6 +22,7 @@ spec:
         fsGroupChangePolicy: "OnRootMismatch"
     controllers:
       karakeep:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -96,6 +97,22 @@ spec:
                 memory: 256Mi
               limits:
                 memory: 4Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /data
+                  subPath: karakeep
+                - path: /meili_data
+                  subPath: meilisearch
     service:
       app:
         ports:
@@ -107,14 +124,3 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: network
-    persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        advancedMounts:
-          karakeep:
-            app:
-              - path: /data
-                subPath: karakeep
-            meilisearch:
-              - path: /meili_data
-                subPath: meilisearch

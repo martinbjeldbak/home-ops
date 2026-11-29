@@ -6,7 +6,7 @@ metadata:
   name: karakeep
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
@@ -15,6 +15,7 @@ spec:
   postBuild:
     substitute:
       APP: karakeep
+      KOPIUR_CLAIM: data
       KOPIUR_CAPACITY: 5Gi
       KOPIUR_CACHE_CAPACITY: 5Gi
   prune: true

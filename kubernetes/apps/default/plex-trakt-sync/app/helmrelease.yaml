@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       plex-trakt-sync:
+        type: statefulset
         containers:
           app:
             image:
@@ -43,6 +44,19 @@ spec:
                 memory: 128M
               limits:
                 memory: 512M
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 512Mi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /app/config
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -51,11 +65,6 @@ spec:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
     persistence:
-      config:
-        enabled: true
-        existingClaim: "{{ .Release.Name }}-cache"
-        globalMounts:
-          - path: /app/config
       config-yaml:
         type: configMap
         name: plex-trakt-sync-configmap

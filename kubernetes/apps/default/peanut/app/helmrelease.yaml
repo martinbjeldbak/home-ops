@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       peanut:
+        type: statefulset
         containers:
           app:
             image:
@@ -35,6 +36,17 @@ spec:
                 cpu: 10m
               limits:
                 memory: 256Mi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -66,8 +78,6 @@ spec:
                 name: peanut-secret
                 key: WEB_PASSWORD
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
       config-file:
         type: configMap
         name: peanut

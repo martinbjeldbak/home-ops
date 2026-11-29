@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       epicgames:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -46,6 +47,19 @@ spec:
                 memory: 100Mi
               limits:
                 memory: 2000Mi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /usr/app/config
     defaultPodOptions:
       securityContext:
         runAsNonRoot: false
@@ -69,10 +83,6 @@ spec:
         data:
           config.json: "{}"
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /usr/app/config
       config-file:
         type: configMap
         identifier: config

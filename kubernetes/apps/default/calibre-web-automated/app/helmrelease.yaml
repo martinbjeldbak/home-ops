@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       calibre-web-automated:
+        type: statefulset
         containers:
           app:
             image:
@@ -74,6 +75,21 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 2Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 15Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /config
+                - path: /calibre-library
+                  subPath: calibre-library
     service:
       app:
         ports:
@@ -102,14 +118,6 @@ spec:
               - identifier: app
                 port: *port
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        advancedMounts:
-          calibre-web-automated:
-            app:
-              - path: /config
-              - path: /calibre-library
-                subPath: calibre-library
       books:
         type: nfs
         server: alderaan.internal
