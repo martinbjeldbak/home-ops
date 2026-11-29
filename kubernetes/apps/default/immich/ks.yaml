@@ -32,7 +32,6 @@ metadata:
 spec:
   components:
     - ../../../../components/cnpg
-    - ./components/vchord
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
