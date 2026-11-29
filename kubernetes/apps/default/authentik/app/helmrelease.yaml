@@ -42,8 +42,6 @@ spec:
           secret:
             # The owner role: authentik migrates its own schema at startup
             secretName: authentik-postgres-owner
-        - name: media
-          emptyDir: {}
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
@@ -55,8 +53,6 @@ spec:
           drop:
             - ALL
       volumeMounts:
-        - name: media
-          mountPath: /media
         - name: postgres-creds
           mountPath: /postgres-creds
           readOnly: true
