@@ -8,6 +8,13 @@ metadata:
     cnpg.io/skipEmptyWalArchiveCheck: enabled
 spec:
   instances: 1
+  # A single instance with a PDB reports zero allowed disruptions, so a node
+  # drain (Talos/kubelet upgrade) can never make progress and loops forever.
+  enablePDB: false
+  # The operator default is 1800s, equal to tuppr's drain timeout, so every
+  # eviction races the deadline and reports a timeout even when the shutdown
+  # is proceeding normally. Give the drain room to observe the shutdown.
+  stopDelay: 300
   imageName: ${CNPG_IMAGE}
   # The cluster name is deliberately ${APP}-db, matching what is deployed, so
   # this refactor does not recreate the PVCs or re-bootstrap from backup.
