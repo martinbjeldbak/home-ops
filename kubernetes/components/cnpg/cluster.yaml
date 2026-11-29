@@ -46,6 +46,10 @@ spec:
       # Every cluster uses the "app" database owned by "app"; override per app if that changes
       database: ${CNPG_DATABASE:=app}
       owner: ${CNPG_OWNER:=app}
+      # Owner password comes from 1Password rather than the operator's random
+      # one, so the owner role stays reachable independently of the cluster.
+      secret:
+        name: ${APP}-postgres-owner
   # pg_upgrade restarts the timeline at 1, so each major archives to its own folder.
   externalClusters:
     - name: ${APP}-postgres

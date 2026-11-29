@@ -1,0 +1,12 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+# The data is restored from a pg_dump taken with --no-owner, so every object
+# belongs to the owner role while the application connects as ${APP}_app. This
+# job grants the application role access, and sets default privileges so objects
+# the owner creates later are reachable too.
+#
+# Flux prunes jobs once they succeed, so it runs again on a fresh database.
+resources:
+  - ./job.yaml

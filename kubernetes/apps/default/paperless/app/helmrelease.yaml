@@ -31,7 +31,7 @@ spec:
               PAPERLESS_DBENGINE: postgresql
               PAPERLESS_DBHOST: "{{ .Release.Name }}-postgres-rw"
               PAPERLESS_DBNAME: "{{ .Release.Name }}"
-              PAPERLESS_DBUSER: "{{ .Release.Name }}"
+              PAPERLESS_DBUSER: "{{ .Release.Name }}_app"
               PAPERLESS_DISABLE_REGULAR_LOGIN: true
               PAPERLESS_CONSUMPTION_DIR: /library/consume
               PAPERLESS_CONSUMER_POLLING_INTERVAL: 60
@@ -48,6 +48,11 @@ spec:
               PAPERLESS_OCR_USER_ARGS: '{"invalidate_digital_signatures": true}'
               PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
               PAPERLESS_EMAIL_FROM: "{{ .Release.Name }}@martinbjeldbak.com"
+              PAPERLESS_DBPASS:
+                valueFrom:
+                  secretKeyRef:
+                    name: paperless-postgres-runtime
+                    key: password
             envFrom:
               - secretRef:
                   name: paperless-secret

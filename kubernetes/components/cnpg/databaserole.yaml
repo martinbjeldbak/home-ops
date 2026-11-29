@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: ${APP}-app
+spec:
+  cluster:
+    name: ${APP}-postgres
+  name: ${APP}_app
+  login: true
+  passwordSecret:
+    name: ${APP}-postgres-runtime

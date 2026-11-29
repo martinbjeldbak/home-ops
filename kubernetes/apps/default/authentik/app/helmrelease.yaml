@@ -37,7 +37,8 @@ spec:
       volumes:
         - name: postgres-creds
           secret:
-            secretName: authentik-secret
+            # ${APP}_app role, not the owner: the owner runs migrations
+            secretName: authentik-postgres-runtime
         - name: media
           persistentVolumeClaim:
             claimName: authentik
@@ -68,7 +69,8 @@ spec:
       volumes:
         - name: postgres-creds
           secret:
-            secretName: authentik-secret
+            # ${APP}_app role, not the owner: the owner runs migrations
+            secretName: authentik-postgres-runtime
       volumeMounts:
         - name: postgres-creds
           mountPath: /postgres-creds

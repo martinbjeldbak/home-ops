@@ -48,6 +48,16 @@ spec:
               SMTP_SECURITY: none
               SMTP_FROM: romm@martinbjeldbak.com
               ROM_CONVERTO_ENABLED: true  # "Convert library" task and ?format= downloads
+              DB_USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: romm-postgres-runtime
+                    key: username
+              DB_PASSWD:
+                valueFrom:
+                  secretKeyRef:
+                    name: romm-postgres-runtime
+                    key: password
             envFrom:
               - secretRef:
                   name: romm-secret
