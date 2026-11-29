@@ -41,6 +41,7 @@ metadata:
 spec:
   components:
     - ../../../../components/cnpg
+    - ../../../../components/cnpg/postgis
   dependsOn:
     - name: cloudnative-pg-catalog
       namespace: cnpg-system
