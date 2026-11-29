@@ -46,6 +46,18 @@ spec:
         ports:
           http:
             port: 6878
+          # Engine API (TCP) and peer-to-peer service (TCP+UDP). Publishing these
+          # lets other peers connect inbound to us instead of relying solely on
+          # outbound connections, which raises swarm size and download speed.
+          agent:
+            port: 62062
+            protocol: TCP
+          peer-tcp:
+            port: 8621
+            protocol: TCP
+          peer-udp:
+            port: 8621
+            protocol: UDP
     route:
       app:
         hostnames: ["acestream.martinbjeldbak.com"]
