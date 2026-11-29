@@ -16,16 +16,12 @@ kind: ExternalSecret
 metadata:
   name: ${APP}-postgres-runtime
 spec:
-  # CreatedOnce keeps the generated password stable; regenerating it would
-  # lock the application role out of its own database.
   refreshPolicy: CreatedOnce
   target:
     name: ${APP}-postgres-runtime
     template:
       type: kubernetes.io/basic-auth
       data:
-        # connect_timeout is required: External Secrets rejects postgres URIs
-        # without it, so the sync would never complete.
         username: ${APP}_app
         password: "{{ .password }}"
         uri: "postgres://${APP}_app:{{ .password }}@${APP}-postgres-rw:5432/${CNPG_DATABASE}?sslmode=require&connect_timeout=10"
@@ -49,8 +45,6 @@ spec:
     template:
       type: kubernetes.io/basic-auth
       data:
-        # The owner role keeps its 1Password password so it can always reach the
-        # database it owns, even before the operator has reconciled the cluster.
         username: ${CNPG_OWNER}
         password: '{{ index . (printf "%s_POSTGRES_PASSWORD" "${APP^^}") }}'
   dataFrom:
