@@ -17,7 +17,7 @@ spec:
     substitute:
       APP: photon
       KOPIUR_CLAIM: data
-      KOPIUR_CAPACITY: 150Gi
+      KOPIUR_CAPACITY: 200Gi
   prune: true
   retryInterval: 2m
   sourceRef:

@@ -61,7 +61,7 @@ spec:
           volumeClaimTemplates:
             - name: data
               accessMode: ReadWriteOnce
-              size: 150Gi
+              size: 200Gi
               storageClass: ceph-block
               dataSourceRef:
                 apiGroup: kopiur.home-operations.com
