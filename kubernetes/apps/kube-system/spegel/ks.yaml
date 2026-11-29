@@ -10,8 +10,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: GitRepository
+    kind: ExternalArtifact
+    name: spegel
     namespace: flux-system
-    name: flux-system
   interval: 1h
   timeout: 5m

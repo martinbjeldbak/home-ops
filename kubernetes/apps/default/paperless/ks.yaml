@@ -22,8 +22,8 @@ spec:
       KOPIUR_CAPACITY: 5Gi
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: paperless
     namespace: flux-system
   targetNamespace: default
 ---
@@ -48,8 +48,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: paperless
     namespace: flux-system
   targetNamespace: default
   timeout: 5m
@@ -74,8 +74,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: paperless
     namespace: flux-system
   targetNamespace: default
   timeout: 5m

@@ -13,8 +13,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: plex-trakt-sync
     namespace: flux-system
   targetNamespace: default
   timeout: 5m

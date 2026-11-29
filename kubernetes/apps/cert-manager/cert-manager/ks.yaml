@@ -23,8 +23,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: cert-manager
     namespace: flux-system
   targetNamespace: cert-manager
   timeout: 5m
