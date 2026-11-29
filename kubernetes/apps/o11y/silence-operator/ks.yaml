@@ -1,0 +1,42 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: silence-operator
+spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: silence-operator
+      namespace: o11y
+  interval: 1h
+  path: ./kubernetes/apps/o11y/silence-operator/app
+  prune: true
+  retryInterval: 2m
+  sourceRef:
+    kind: ExternalArtifact
+    name: silence-operator
+    namespace: flux-system
+  targetNamespace: o11y
+  timeout: 5m
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: silence-operator-silences
+spec:
+  dependsOn:
+    - name: silence-operator
+      namespace: o11y
+  interval: 1h
+  path: ./kubernetes/apps/o11y/silence-operator/silences
+  prune: true
+  retryInterval: 2m
+  sourceRef:
+    kind: ExternalArtifact
+    name: silence-operator
+    namespace: flux-system
+  targetNamespace: o11y
+  timeout: 5m
