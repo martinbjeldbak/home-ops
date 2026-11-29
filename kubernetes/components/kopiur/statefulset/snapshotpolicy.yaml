@@ -9,7 +9,7 @@ spec:
     compressor: zstd
   mover:
     cache:
-      capacity: ${KOPIUR_CACHE_CAPACITY:=5Gi}
+      capacity: ${KOPIUR_CACHE_CAPACITY:=15Gi}
       mode: Persistent
       storageClassName: ${KOPIUR_CACHE_STORAGECLASS:=local-path}
     securityContext:
