@@ -38,10 +38,6 @@ spec:
     enablePodMonitor: true
   enableSuperuserAccess: false
   bootstrap:
-    # Rebuilds restore from the archive in Garage. During the ${APP}-db to
-    # ${APP}-postgres rename this was temporarily `initdb`, because the new
-    # clusters started empty and were filled from a pg_dump; the archive now
-    # holds that data, so it is back to the upstream default.
     recovery:
       source: ${APP}-postgres
       database: ${CNPG_DATABASE:=app}
