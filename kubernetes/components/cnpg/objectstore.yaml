@@ -1,19 +1,13 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/barmancloud.cnpg.io/objectstore_v1.json
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/barmancloud.cnpg.io/objectstore_v1.json
 apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
 metadata:
-  name: ${APP}-store
+  name: ${APP}-postgres
 spec:
-  retentionPolicy: 30d
   configuration:
-    data:
-      compression: bzip2
-    wal:
-      compression: zstd
-      maxParallel: 8
-    destinationPath: "s3://home-ops-postgres-backups/${APP}/"
-    endpointURL: "http://alderaan.internal:3900"
+    destinationPath: s3://home-ops-postgres-backups/${APP}/
+    endpointURL: http://alderaan.internal:3900
     s3Credentials:
       accessKeyId:
         name: ${APP}-garage-secret
@@ -24,3 +18,14 @@ spec:
       region:
         name: ${APP}-garage-secret
         key: REGION
+    data:
+      compression: zstd
+    wal:
+      compression: zstd
+  instanceSidecarConfiguration:
+    resources:
+      requests:
+        cpu: 10m
+      limits:
+        memory: 256Mi
+  retentionPolicy: 30d

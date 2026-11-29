@@ -49,7 +49,9 @@ spec:
     substitute:
       APP: authentik
       CNPG_CAPACITY: 10Gi
-      CNPG_IMAGE: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:6f17393bf934a41fec47439306a17e087c5c2f419ddd5bf4b8dc0241da4bceb0
+      CNPG_DATABASE: authentik
+      CNPG_OWNER: authentik
+      CNPG_MAJOR: "19"
   prune: true
   retryInterval: 2m
   sourceRef:

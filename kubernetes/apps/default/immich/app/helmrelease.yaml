@@ -30,7 +30,7 @@ spec:
               LOG_LEVEL: verbose
               REDIS_HOSTNAME: "{{ .Release.Name }}-redis"
               TZ: Australia/Sydney
-              DB_HOSTNAME: "{{ .Release.Name }}-db-rw"
+              DB_HOSTNAME: "{{ .Release.Name }}-postgres-rw"
               DB_USERNAME:
                 valueFrom:
                   secretKeyRef:

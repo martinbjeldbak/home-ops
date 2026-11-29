@@ -48,7 +48,9 @@ spec:
     substitute:
       APP: immich
       CNPG_CAPACITY: 5Gi
-      CNPG_IMAGE: ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1@sha256:c7672bc011351a587cc292a94aac7eeebb593ed2e120077bd9c9944c9467db93
+      CNPG_DATABASE: immich
+      CNPG_OWNER: immich
+      CNPG_MAJOR: "19"
   prune: true
   sourceRef:
     kind: ExternalArtifact
@@ -74,8 +76,6 @@ spec:
   postBuild:
     substitute:
       APP: immich
-      CNPG_CAPACITY: 5Gi
-      CNPG_IMAGE: ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1@sha256:c7672bc011351a587cc292a94aac7eeebb593ed2e120077bd9c9944c9467db93
   prune: true
   sourceRef:
     kind: ExternalArtifact
