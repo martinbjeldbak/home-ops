@@ -43,8 +43,7 @@ spec:
             # The owner role: authentik migrates its own schema at startup
             secretName: authentik-postgres-owner
         - name: media
-          persistentVolumeClaim:
-            claimName: authentik
+          emptyDir: {}
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
