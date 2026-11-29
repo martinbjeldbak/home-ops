@@ -25,6 +25,8 @@ spec:
               ATUIN_PORT: &port 80
               ATUIN_OPEN_REGISTRATION: "true"
               ATUIN_DB_URI: sqlite:///config/atuin.db
+              ATUIN_METRICS__ENABLE: "true"
+              ATUIN_METRICS__HOST: "0.0.0.0"
               TZ: Australia/Sydney
             args:
               - start
@@ -70,6 +72,12 @@ spec:
         ports:
           http:
             port: *port
+          metrics:
+            port: 9001
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
     route:
       app:
         hostnames:
