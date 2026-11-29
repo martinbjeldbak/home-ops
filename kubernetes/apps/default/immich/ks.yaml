@@ -36,8 +36,6 @@ spec:
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
-    - name: cloudnative-pg
-      namespace: cnpg-system
     - name: cloudnative-pg-catalog
       namespace: cnpg-system
     - name: cloudnative-pg-plugin

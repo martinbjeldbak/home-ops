@@ -25,16 +25,14 @@ spec:
       memory: 512Mi
     limits:
       memory: 2Gi
-  superuserSecret:
-    name: ${APP}-pg-superuser-secret
   monitoring:
     enablePodMonitor: true
-  enableSuperuserAccess: false
   bootstrap:
+    # The owner of a recovered database is whoever it was on the source cluster,
+    # so `database` and `owner` here are ignored. Upstream leaves them out for
+    # the same reason; the apps connect as ${APP}-postgres-owner instead.
     recovery:
       source: ${APP}-postgres
-      database: ${CNPG_DATABASE:=app}
-      owner: ${CNPG_OWNER:=app}
   # pg_upgrade restarts the timeline at 1, so each major archives to its own folder.
   externalClusters:
     - name: ${APP}-postgres
