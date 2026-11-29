@@ -38,6 +38,10 @@ spec:
   dependsOn:
     - name: cloudnative-pg
       namespace: cnpg-system
+    - name: cloudnative-pg-catalog
+      namespace: cnpg-system
+    - name: cloudnative-pg-plugin
+      namespace: cnpg-system
     - name: rook-ceph-cluster
       namespace: rook-ceph
   interval: 1h
@@ -45,6 +49,8 @@ spec:
   postBuild:
     substitute:
       APP: paperless
+      CNPG_CAPACITY: 10Gi
+      CNPG_IMAGE: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:6f17393bf934a41fec47439306a17e087c5c2f419ddd5bf4b8dc0241da4bceb0
   prune: true
   retryInterval: 2m
   sourceRef:
@@ -71,6 +77,8 @@ spec:
   postBuild:
     substitute:
       APP: paperless
+      CNPG_CAPACITY: 10Gi
+      CNPG_IMAGE: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:6f17393bf934a41fec47439306a17e087c5c2f419ddd5bf4b8dc0241da4bceb0
   prune: true
   retryInterval: 2m
   sourceRef:
