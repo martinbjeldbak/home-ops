@@ -10,9 +10,11 @@ spec:
   name: dawarich_development
   owner: dawarich
   extensions:
-    # Pinned to the version the extension image ships, so the major upgrade
-    # makes the operator run `ALTER EXTENSION postgis UPDATE TO '3.7.0'`. That
-    # has to land before the app connects, since PostGIS refuses to load when
-    # the installed version and the available control file disagree.
+    # Pinned so the operator reconciles the version. On a major upgrade pg_upgrade
+    # leaves the catalog at the old version and writes update_extensions.sql,
+    # which nothing runs automatically; if that script is still pending when the
+    # operator first reconciles, the ALTER fails with "no update path". Apply it
+    # before the Database can succeed:
+    #   psql -f /var/lib/postgresql/data/pgdata/update_extensions.sql
     - name: postgis
       version: "3.7.0"
