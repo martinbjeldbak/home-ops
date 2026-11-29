@@ -36,8 +36,6 @@ spec:
   components:
     - ../../../../components/cnpg
   dependsOn:
-    - name: cloudnative-pg
-      namespace: cnpg-system
     - name: cloudnative-pg-catalog
       namespace: cnpg-system
     - name: cloudnative-pg-plugin
