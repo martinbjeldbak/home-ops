@@ -114,6 +114,15 @@ spec:
                   subPath: storage
                 - path: /dawarich_db_data
                   subPath: dawarich_db_data
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
     service:
       app:
         ports:
@@ -134,6 +143,9 @@ spec:
         globalMounts:
           - path: /tmp
             subPath: tmp
+      app-tmp:
+        type: emptyDir
+        globalMounts:
           - path: /var/app/tmp
             subPath: app
       watched:
