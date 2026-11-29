@@ -28,9 +28,10 @@ spec:
   monitoring:
     enablePodMonitor: true
   bootstrap:
-    # The owner of a recovered database is whoever it was on the source cluster,
-    # so `database` and `owner` here are ignored. Upstream leaves them out for
-    # the same reason; the apps connect as ${APP}-postgres-owner instead.
+    # Left at the operator defaults (`database: app`, `owner: app`), as upstream
+    # does. Nothing reads them while a Cluster exists - recovery keeps the
+    # source cluster's ownership - and they only matter on a bootstrap, where
+    # the restored databases already have an owner.
     recovery:
       source: ${APP}-postgres
   # pg_upgrade restarts the timeline at 1, so each major archives to its own folder.
