@@ -32,16 +32,23 @@ metadata:
 spec:
   components:
     - ../../../../components/cnpg
+    - ./components/vchord
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
     - name: cloudnative-pg
+      namespace: cnpg-system
+    - name: cloudnative-pg-catalog
+      namespace: cnpg-system
+    - name: cloudnative-pg-plugin
       namespace: cnpg-system
   interval: 1h
   path: ./kubernetes/apps/default/immich/database
   postBuild:
     substitute:
       APP: immich
+      CNPG_CAPACITY: 5Gi
+      CNPG_IMAGE: ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1@sha256:c7672bc011351a587cc292a94aac7eeebb593ed2e120077bd9c9944c9467db93
   prune: true
   sourceRef:
     kind: ExternalArtifact
@@ -67,6 +74,8 @@ spec:
   postBuild:
     substitute:
       APP: immich
+      CNPG_CAPACITY: 5Gi
+      CNPG_IMAGE: ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1@sha256:c7672bc011351a587cc292a94aac7eeebb593ed2e120077bd9c9944c9467db93
   prune: true
   sourceRef:
     kind: ExternalArtifact

@@ -1,0 +1,49 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/cluster_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: ${APP}-db
+  annotations:
+    cnpg.io/skipEmptyWalArchiveCheck: enabled
+spec:
+  instances: 1
+  imageName: ${CNPG_IMAGE}
+  # The cluster name is deliberately ${APP}-db, matching what is deployed, so
+  # this refactor does not recreate the PVCs or re-bootstrap from backup.
+  storage:
+    size: ${CNPG_CAPACITY:=10Gi}
+    pvcTemplate:
+      storageClassName: ceph-block
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: ${CNPG_CAPACITY:=10Gi}
+  # Without a superuserSecret the operator generates a random one on every
+  # reconcile, which restarts the database each time.
+  superuserSecret:
+    name: ${APP}-pg-superuser-secret
+  monitoring:
+    enablePodMonitor: true
+  enableSuperuserAccess: false
+  bootstrap:
+    recovery:
+      source: ${APP}-db
+      # Every cluster recovers the "app" database as user "app"; override per app if that changes
+      database: ${CNPG_DATABASE:=app}
+      owner: ${CNPG_OWNER:=app}
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        # Keeping the existing object store name and serverName means the
+        # running WAL archive is adopted rather than a new backup path started.
+        barmanObjectName: ${APP}-store
+        serverName: ${APP}-db
+  externalClusters:
+    - name: ${APP}-db
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: ${APP}-store
+          serverName: ${APP}-db

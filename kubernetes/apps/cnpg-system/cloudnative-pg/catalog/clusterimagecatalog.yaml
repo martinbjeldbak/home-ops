@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/clusterimagecatalog_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: ClusterImageCatalog
+metadata:
+  name: postgresql
+spec:
+  images:
+    - major: 19
+      image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:6f17393bf934a41fec47439306a17e087c5c2f419ddd5bf4b8dc0241da4bceb0
+    # PostGIS 18.4 for dawarich, which cannot use the plain PostgreSQL images
+    - major: 18
+      image: ghcr.io/cloudnative-pg/postgis:18.4-3.6.3-system-trixie@sha256:355c2fde0ca6e0594da856cae1f12e09275e3868d31e84cb7047ecbb387f2cc5

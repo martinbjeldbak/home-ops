@@ -43,6 +43,10 @@ spec:
   dependsOn:
     - name: cloudnative-pg
       namespace: cnpg-system
+    - name: cloudnative-pg-catalog
+      namespace: cnpg-system
+    - name: cloudnative-pg-plugin
+      namespace: cnpg-system
     - name: rook-ceph-cluster
       namespace: rook-ceph
   interval: 1h
@@ -50,6 +54,8 @@ spec:
   postBuild:
     substitute:
       APP: dawarich
+      CNPG_CAPACITY: 10Gi
+      CNPG_IMAGE: ghcr.io/cloudnative-pg/postgis:18.4-3.6.3-system-trixie@sha256:355c2fde0ca6e0594da856cae1f12e09275e3868d31e84cb7047ecbb387f2cc5
   prune: true
   retryInterval: 2m
   sourceRef:
@@ -77,6 +83,8 @@ spec:
   postBuild:
     substitute:
       APP: dawarich
+      CNPG_CAPACITY: 10Gi
+      CNPG_IMAGE: ghcr.io/cloudnative-pg/postgis:18.4-3.6.3-system-trixie@sha256:355c2fde0ca6e0594da856cae1f12e09275e3868d31e84cb7047ecbb387f2cc5
   prune: true
   retryInterval: 2m
   sourceRef:
