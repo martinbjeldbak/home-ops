@@ -113,7 +113,7 @@ Before step 6, rollback is cheap:
 
 ```sh
 git revert <this-commit>
-flux reconcile kustomization sonarr --with-source
+flux reconcile kustomization -n default sonarr --with-source
 kubectl scale deployment sonarr -n default --replicas=1
 ```
 
@@ -121,6 +121,34 @@ The old PVC is untouched, so the Deployment rebinds to it.
 
 After step 6 the old volume is gone and rollback means restoring again from the
 snapshot — which is still available under `Restore/sonarr`.
+
+## Controlling the rollout
+
+The migration ships as **one commit**, so reverting is all-or-nothing. Flux also
+reconciles every Kustomization on `main` as soon as it changes, which would start all
+14 restores at once — including `plex`'s 200Gi.
+
+Suspend the ones you are not ready for **before** merging:
+
+```sh
+for app in plex radarr home-assistant sonarr bazarr seerr thelounge atuin \
+           agregarr autobrr qui qbittorrent prowlarr sabnzbd; do
+  flux suspend kustomization -n default "$app"
+done
+```
+
+Then merge, and resume them one at a time following the order below. `flux resume
+kustomization -n default sonarr` will reconcile it immediately.
+
+To keep a single app suspended after the merge:
+
+```sh
+flux suspend kustomization -n default plex
+flux resume  kustomization -n default plex      # when ready
+```
+
+Suspending does not undo the commit; it only stops Flux from reconciling that
+Kustomization. The old Deployment and its PVC stay exactly as they are until resumed.
 
 ## Order
 
