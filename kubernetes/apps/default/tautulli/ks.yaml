@@ -5,12 +5,17 @@ kind: Kustomization
 metadata:
   name: tautulli
 spec:
-  # - ../../../../components/zeroscaler
+  components:
+    - ../../../../components/kopiur/statefulset
+    # - ../../../../components/zeroscaler
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
   interval: 1h
   path: ./kubernetes/apps/default/tautulli/app
+  postBuild:
+    substitute:
+      APP: tautulli
   prune: true
   retryInterval: 2m
   sourceRef:
