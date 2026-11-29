@@ -34,6 +34,7 @@ spec:
               REDIS_URL: "redis://{{ .Release.Name }}-redis:6379"
               DATABASE_HOST: "{{ .Release.Name }}-postgres-rw"
               DATABASE_NAME: "{{ .Release.Name }}_development"
+              DATABASE_USERNAME: "{{ .Release.Name }}_app"
               MIN_MINUTES_SPENT_IN_CITY: 60
               APPLICATION_HOSTS: "{{ .Release.Name }}.martinbjeldbak.com"
               APPLICATION_PROTOCOL: http
@@ -51,6 +52,16 @@ spec:
               OIDC_REDIRECT_URI: "https://{{ .Release.Name }}.martinbjeldbak.com/users/auth/openid_connect/callback"
               PHOTON_API_HOST: photon:2322
               PHOTON_API_USE_HTTPS: false
+              DATABASE_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: dawarich-postgres-runtime
+                    key: password
+              QUEUE_DATABASE_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: dawarich-postgres-runtime
+                    key: password
             envFrom:
               - secretRef:
                   name: dawarich-secret

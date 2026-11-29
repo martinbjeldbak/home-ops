@@ -1,0 +1,61 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/batch/job_v1.json
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${APP}-postgres-grants
+spec:
+  backoffLimit: 6
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ${APP}-postgres-grants
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: grants
+          image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:6f17393bf934a41fec47439306a17e087c5c2f419ddd5bf4b8dc0241da4bceb0
+          env:
+            - name: PGHOST
+              value: ${APP}-postgres-rw
+            - name: PGDATABASE
+              value: ${CNPG_DATABASE}
+            - name: PGUSER
+              value: postgres
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ${APP}-pg-superuser-secret
+                  key: password
+            - name: APP_ROLE
+              value: ${APP}_app
+            - name: OWNER_ROLE
+              value: ${CNPG_OWNER:=app}
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -euo pipefail
+              echo "granting ${APP_ROLE} access to ${PGDATABASE} owned by ${OWNER_ROLE}"
+              # The component defaults this to "app"; a real override must come from
+              # the app's ks.yaml. Refuse rather than grant on a leftover database.
+              if [ "$PGDATABASE" = "app" ]; then
+                echo "PGDATABASE is still the default 'app' - set CNPG_DATABASE in the app's ks.yaml" >&2
+                exit 1
+              fi
+              psql -v ON_ERROR_STOP=1 -d "$PGDATABASE" <<-SQL
+                REVOKE ALL ON DATABASE "${PGDATABASE}" FROM PUBLIC;
+                GRANT CONNECT ON DATABASE "${PGDATABASE}" TO "${APP_ROLE}";
+                GRANT USAGE ON SCHEMA public TO "${APP_ROLE}";
+                GRANT ALL ON ALL TABLES IN SCHEMA public TO "${APP_ROLE}";
+                GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO "${APP_ROLE}";
+                GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO "${APP_ROLE}";
+                ALTER DEFAULT PRIVILEGES FOR ROLE "${OWNER_ROLE}" IN SCHEMA public
+                  GRANT ALL ON TABLES TO "${APP_ROLE}";
+                ALTER DEFAULT PRIVILEGES FOR ROLE "${OWNER_ROLE}" IN SCHEMA public
+                  GRANT ALL ON SEQUENCES TO "${APP_ROLE}";
+                ALTER DEFAULT PRIVILEGES FOR ROLE "${OWNER_ROLE}" IN SCHEMA public
+                  GRANT ALL ON FUNCTIONS TO "${APP_ROLE}";
+              SQL
+              echo done

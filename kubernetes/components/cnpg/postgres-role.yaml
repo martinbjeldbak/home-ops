@@ -1,0 +1,58 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/generators.external-secrets.io/password_v1alpha1.json
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Password
+metadata:
+  name: ${APP}-postgres
+spec:
+  length: 64
+  symbols: 0
+  noUpper: false
+  allowRepeat: true
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: ${APP}-postgres-runtime
+spec:
+  # CreatedOnce keeps the generated password stable; regenerating it would
+  # lock the application role out of its own database.
+  refreshPolicy: CreatedOnce
+  target:
+    name: ${APP}-postgres-runtime
+    template:
+      type: kubernetes.io/basic-auth
+      data:
+        # connect_timeout is required: External Secrets rejects postgres URIs
+        # without it, so the sync would never complete.
+        username: ${APP}_app
+        password: "{{ .password }}"
+        uri: "postgres://${APP}_app:{{ .password }}@${APP}-postgres-rw:5432/${CNPG_DATABASE}?sslmode=require&connect_timeout=10"
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          kind: Password
+          name: ${APP}-postgres
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: ${APP}-postgres-owner
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword-connect
+  target:
+    name: ${APP}-postgres-owner
+    template:
+      type: kubernetes.io/basic-auth
+      data:
+        # The owner role keeps its 1Password password so it can always reach the
+        # database it owns, even before the operator has reconciled the cluster.
+        username: ${CNPG_OWNER}
+        password: '{{ index . (printf "%s_POSTGRES_PASSWORD" "${APP^^}") }}'
+  dataFrom:
+    - extract:
+        key: ${APP}

@@ -34,13 +34,13 @@ spec:
               DB_USERNAME:
                 valueFrom:
                   secretKeyRef:
-                    name: immich-secret
-                    key: DB_USERNAME
+                    name: immich-postgres-runtime
+                    key: username
               DB_PASSWORD:
                 valueFrom:
                   secretKeyRef:
-                    name: immich-secret
-                    key: DB_PASSWORD
+                    name: immich-postgres-runtime
+                    key: password
               DB_DATABASE_NAME: immich
               IMMICH_HELMET_FILE: true
             image:
