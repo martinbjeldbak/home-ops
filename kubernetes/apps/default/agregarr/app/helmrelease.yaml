@@ -68,6 +68,8 @@ spec:
                 apiGroup: kopiur.home-operations.com
                 kind: Restore
                 name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /app/config
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
