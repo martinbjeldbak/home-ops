@@ -51,12 +51,12 @@ spec:
               DB_USER:
                 valueFrom:
                   secretKeyRef:
-                    name: romm-postgres-runtime
+                    name: romm-postgres-owner
                     key: username
               DB_PASSWD:
                 valueFrom:
                   secretKeyRef:
-                    name: romm-postgres-runtime
+                    name: romm-postgres-owner
                     key: password
             envFrom:
               - secretRef:

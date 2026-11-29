@@ -34,7 +34,7 @@ spec:
               REDIS_URL: "redis://{{ .Release.Name }}-redis:6379"
               DATABASE_HOST: "{{ .Release.Name }}-postgres-rw"
               DATABASE_NAME: "{{ .Release.Name }}_development"
-              DATABASE_USERNAME: "{{ .Release.Name }}_app"
+              DATABASE_USERNAME: "{{ .Release.Name }}"
               MIN_MINUTES_SPENT_IN_CITY: 60
               APPLICATION_HOSTS: "{{ .Release.Name }}.martinbjeldbak.com"
               APPLICATION_PROTOCOL: http
@@ -55,12 +55,12 @@ spec:
               DATABASE_PASSWORD:
                 valueFrom:
                   secretKeyRef:
-                    name: dawarich-postgres-runtime
+                    name: dawarich-postgres-owner
                     key: password
               QUEUE_DATABASE_PASSWORD:
                 valueFrom:
                   secretKeyRef:
-                    name: dawarich-postgres-runtime
+                    name: dawarich-postgres-owner
                     key: password
             envFrom:
               - secretRef:

@@ -14,12 +14,7 @@ spec:
     name: postgresql
     major: ${CNPG_MAJOR}
   primaryUpdateMethod: switchover
-  # A single instance with a PDB reports zero allowed disruptions, so a node
-  # drain (Talos/kubelet upgrade) can never make progress and loops forever.
   enablePDB: false
-  # The operator default is 1800s, equal to tuppr's drain timeout, so every
-  # eviction races the deadline and reports a timeout even when the shutdown
-  # is proceeding normally. Give the drain room to observe the shutdown.
   stopDelay: 300
   storage:
     size: ${CNPG_CAPACITY:=5Gi}
@@ -30,18 +25,12 @@ spec:
       memory: 512Mi
     limits:
       memory: 2Gi
-  # Without a superuserSecret the operator generates a random one on every
-  # reconcile, which restarts the database each time.
   superuserSecret:
     name: ${APP}-pg-superuser-secret
   monitoring:
     enablePodMonitor: true
   enableSuperuserAccess: false
   bootstrap:
-    # Rebuilds restore from the archive in Garage. During the ${APP}-db to
-    # ${APP}-postgres rename this was temporarily `initdb`, because the new
-    # clusters started empty and were filled from a pg_dump; the archive now
-    # holds that data, so it is back to the upstream default.
     recovery:
       source: ${APP}-postgres
       database: ${CNPG_DATABASE:=app}
