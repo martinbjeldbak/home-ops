@@ -16,6 +16,10 @@ spec:
       containers:
         - name: grants
           image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:6f17393bf934a41fec47439306a17e087c5c2f419ddd5bf4b8dc0241da4bceb0
+          # Values are substituted by Flux; inside the script the variables are
+          # written $${VAR} so Flux collapses the doubled dollar into a literal
+          # ${VAR} for bash. A bare ${VAR} in the script makes Flux strict
+          # substitution fail on an undefined variable before the Job is applied.
           env:
             - name: PGHOST
               value: ${APP}-postgres-rw
@@ -32,30 +36,29 @@ spec:
               value: ${APP}_app
             - name: OWNER_ROLE
               value: ${CNPG_OWNER:=app}
-          command:
-            - /bin/bash
-            - -c
+          command: [bash, -c]
+          args:
             - |
               set -euo pipefail
-              echo "granting ${APP_ROLE} access to ${PGDATABASE} owned by ${OWNER_ROLE}"
-              # The component defaults this to "app"; a real override must come from
-              # the app's ks.yaml. Refuse rather than grant on a leftover database.
-              if [ "$PGDATABASE" = "app" ]; then
+              echo "granting $${APP_ROLE} access to $${PGDATABASE} owned by $${OWNER_ROLE}"
+              # The component defaults the database to "app"; a real override must
+              # come from the app's ks.yaml. Refuse rather than grant on a leftover.
+              if [ "$${PGDATABASE}" = "app" ]; then
                 echo "PGDATABASE is still the default 'app' - set CNPG_DATABASE in the app's ks.yaml" >&2
                 exit 1
               fi
-              psql -v ON_ERROR_STOP=1 -d "$PGDATABASE" <<-SQL
-                REVOKE ALL ON DATABASE "${PGDATABASE}" FROM PUBLIC;
-                GRANT CONNECT ON DATABASE "${PGDATABASE}" TO "${APP_ROLE}";
-                GRANT USAGE ON SCHEMA public TO "${APP_ROLE}";
-                GRANT ALL ON ALL TABLES IN SCHEMA public TO "${APP_ROLE}";
-                GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO "${APP_ROLE}";
-                GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO "${APP_ROLE}";
-                ALTER DEFAULT PRIVILEGES FOR ROLE "${OWNER_ROLE}" IN SCHEMA public
-                  GRANT ALL ON TABLES TO "${APP_ROLE}";
-                ALTER DEFAULT PRIVILEGES FOR ROLE "${OWNER_ROLE}" IN SCHEMA public
-                  GRANT ALL ON SEQUENCES TO "${APP_ROLE}";
-                ALTER DEFAULT PRIVILEGES FOR ROLE "${OWNER_ROLE}" IN SCHEMA public
-                  GRANT ALL ON FUNCTIONS TO "${APP_ROLE}";
+              psql -v ON_ERROR_STOP=1 -d "$${PGDATABASE}" <<-SQL
+                REVOKE ALL ON DATABASE "$${PGDATABASE}" FROM PUBLIC;
+                GRANT CONNECT ON DATABASE "$${PGDATABASE}" TO "$${APP_ROLE}";
+                GRANT USAGE ON SCHEMA public TO "$${APP_ROLE}";
+                GRANT ALL ON ALL TABLES IN SCHEMA public TO "$${APP_ROLE}";
+                GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO "$${APP_ROLE}";
+                GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO "$${APP_ROLE}";
+                ALTER DEFAULT PRIVILEGES FOR ROLE "$${OWNER_ROLE}" IN SCHEMA public
+                  GRANT ALL ON TABLES TO "$${APP_ROLE}";
+                ALTER DEFAULT PRIVILEGES FOR ROLE "$${OWNER_ROLE}" IN SCHEMA public
+                  GRANT ALL ON SEQUENCES TO "$${APP_ROLE}";
+                ALTER DEFAULT PRIVILEGES FOR ROLE "$${OWNER_ROLE}" IN SCHEMA public
+                  GRANT ALL ON FUNCTIONS TO "$${APP_ROLE}";
               SQL
               echo done
