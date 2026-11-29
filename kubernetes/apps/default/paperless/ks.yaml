@@ -50,7 +50,9 @@ spec:
     substitute:
       APP: paperless
       CNPG_CAPACITY: 10Gi
-      CNPG_IMAGE: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:6f17393bf934a41fec47439306a17e087c5c2f419ddd5bf4b8dc0241da4bceb0
+      CNPG_DATABASE: paperless
+      CNPG_OWNER: paperless
+      CNPG_MAJOR: "19"
   prune: true
   retryInterval: 2m
   sourceRef:
@@ -77,8 +79,6 @@ spec:
   postBuild:
     substitute:
       APP: paperless
-      CNPG_CAPACITY: 10Gi
-      CNPG_IMAGE: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:6f17393bf934a41fec47439306a17e087c5c2f419ddd5bf4b8dc0241da4bceb0
   prune: true
   retryInterval: 2m
   sourceRef:

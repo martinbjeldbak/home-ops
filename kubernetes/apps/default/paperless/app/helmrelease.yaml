@@ -29,7 +29,7 @@ spec:
               PAPERLESS_ENABLE_UPDATE_CHECK: "true"
               PAPERLESS_REDIS: "redis://{{ .Release.Name }}-redis:6379"
               PAPERLESS_DBENGINE: postgresql
-              PAPERLESS_DBHOST: "{{ .Release.Name }}-db-rw"
+              PAPERLESS_DBHOST: "{{ .Release.Name }}-postgres-rw"
               PAPERLESS_DBNAME: "{{ .Release.Name }}"
               PAPERLESS_DBUSER: "{{ .Release.Name }}"
               PAPERLESS_DISABLE_REGULAR_LOGIN: true

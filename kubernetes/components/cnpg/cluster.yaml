@@ -3,11 +3,17 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: ${APP}-db
+  name: ${APP}-postgres
   annotations:
     cnpg.io/skipEmptyWalArchiveCheck: enabled
 spec:
   instances: 1
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql
+    major: ${CNPG_MAJOR}
+  primaryUpdateMethod: switchover
   # A single instance with a PDB reports zero allowed disruptions, so a node
   # drain (Talos/kubelet upgrade) can never make progress and loops forever.
   enablePDB: false
@@ -15,17 +21,15 @@ spec:
   # eviction races the deadline and reports a timeout even when the shutdown
   # is proceeding normally. Give the drain room to observe the shutdown.
   stopDelay: 300
-  imageName: ${CNPG_IMAGE}
-  # The cluster name is deliberately ${APP}-db, matching what is deployed, so
-  # this refactor does not recreate the PVCs or re-bootstrap from backup.
   storage:
-    size: ${CNPG_CAPACITY:=10Gi}
-    pvcTemplate:
-      storageClassName: ceph-block
-      accessModes: ["ReadWriteOnce"]
-      resources:
-        requests:
-          storage: ${CNPG_CAPACITY:=10Gi}
+    size: ${CNPG_CAPACITY:=5Gi}
+    storageClass: ceph-block
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      memory: 2Gi
   # Without a superuserSecret the operator generates a random one on every
   # reconcile, which restarts the database each time.
   superuserSecret:
@@ -34,23 +38,25 @@ spec:
     enablePodMonitor: true
   enableSuperuserAccess: false
   bootstrap:
-    recovery:
-      source: ${APP}-db
-      # Every cluster recovers the "app" database as user "app"; override per app if that changes
+    # Temporary: the clusters are being renamed from ${APP}-db to ${APP}-postgres,
+    # so they start empty and the data is restored from a pg_dump taken first.
+    # Switch back to `recovery` from ${APP}-postgres once the new WAL archive
+    # has history of its own.
+    initdb:
+      # Every cluster uses the "app" database owned by "app"; override per app if that changes
       database: ${CNPG_DATABASE:=app}
       owner: ${CNPG_OWNER:=app}
+  # pg_upgrade restarts the timeline at 1, so each major archives to its own folder.
+  externalClusters:
+    - name: ${APP}-postgres
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: ${APP}-postgres
+          serverName: pg${CNPG_MAJOR}
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
-        # Keeping the existing object store name and serverName means the
-        # running WAL archive is adopted rather than a new backup path started.
-        barmanObjectName: ${APP}-store
-        serverName: ${APP}-db
-  externalClusters:
-    - name: ${APP}-db
-      plugin:
-        name: barman-cloud.cloudnative-pg.io
-        parameters:
-          barmanObjectName: ${APP}-store
-          serverName: ${APP}-db
+        barmanObjectName: ${APP}-postgres
+        serverName: pg${CNPG_MAJOR}

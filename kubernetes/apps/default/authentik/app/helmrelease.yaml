@@ -15,7 +15,7 @@ spec:
         - authentik-blueprints
     authentik:
       postgresql:
-        host: "{{ .Release.Name }}-db-rw"
+        host: "{{ .Release.Name }}-postgres-rw"
         user: file:///postgres-creds/username
         password: file:///postgres-creds/password
       email:
