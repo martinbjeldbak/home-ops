@@ -13,5 +13,9 @@ patches:
         name: _
       spec:
         postgresql:
+          # Declaring the extension makes the operator mount its image; immich
+          # refuses to start when VectorChord is missing, so both are required.
+          extensions:
+            - name: vchord
           shared_preload_libraries:
-            - vchord.so
+            - vchord
