@@ -46,6 +46,5 @@ resources:
   - ./shelfmark/ks.yaml
   - ./sonarr/ks.yaml
   - ./syncthing/ks.yaml
-  - ./tautulli/ks.yaml
   - ./thelounge/ks.yaml
   - ./unifi-mcp/ks.yaml

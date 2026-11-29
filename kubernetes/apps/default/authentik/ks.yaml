@@ -5,8 +5,6 @@ kind: Kustomization
 metadata:
   name: authentik
 spec:
-  components:
-    - ../../../../components/kopiur/backup
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
@@ -14,11 +12,6 @@ spec:
       namespace: default
   interval: 1h
   path: ./kubernetes/apps/default/authentik/app
-  postBuild:
-    substitute:
-      APP: authentik
-      KOPIUR_CAPACITY: 1Gi
-      KOPIUR_CACHE_CAPACITY: 1Gi
   prune: true
   retryInterval: 2m
   sourceRef:
