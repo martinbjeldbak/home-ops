@@ -45,6 +45,28 @@ jobs:
           MISE_GITHUB_TOKEN: ${{ github.token }}
         run: mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate test
 
+  secret-refs:
+    name: Secret refs
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Mise
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          cache: false
+
+      # Catches references that no manifest satisfies: an envFrom left behind
+      # when an ExternalSecret was deleted, or a valuesFrom key the target
+      # Secret never provides.
+      - name: Check Secret references
+        run: mise exec -- uv run ./scripts/check-secret-refs.py
+
   zizmor:
     name: Zizmor
     runs-on: ubuntu-latest
@@ -67,6 +89,7 @@ jobs:
     name: Build Success
     needs:
       - flate
+      - secret-refs
       - zizmor
     runs-on: ubuntu-latest
     permissions: {}

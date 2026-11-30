@@ -48,3 +48,7 @@ config_roots = ["bootstrap", "kubernetes", "talos"]
 
 [settings]
 task.quiet = true
+
+[tasks."lint:secret-refs"]
+description = "Fail on Secret references no manifest satisfies"
+run = "uv run ./scripts/check-secret-refs.py"
