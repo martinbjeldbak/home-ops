@@ -28,6 +28,8 @@ spec:
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
+              - secretRef:
+                  name: sabnzbd-secret-key
             probes:
               liveness:
                 enabled: true
