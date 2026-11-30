@@ -1,0 +1,53 @@
+---
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+version: 1
+metadata:
+  name: Paperless OAuth2 Provider and Application
+context:
+  authorization_flow: &authorization_flow !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+  invalidation_flow: &invalidation_flow !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+  property_mappings: &property_mappings
+    # Built-in OpenID scopes, referenced by name (not scope_name) because
+    # scopes.yaml adds a second mapping that reuses the "email" scope_name.
+    - !Find [authentik_providers_oauth2.scopemapping, [name, "authentik default OAuth Mapping: OpenID 'openid'"]]
+    - !Find [authentik_providers_oauth2.scopemapping, [name, "authentik default OAuth Mapping: OpenID 'email'"]]
+    - !Find [authentik_providers_oauth2.scopemapping, [name, "authentik default OAuth Mapping: OpenID 'profile'"]]
+  signing_key: &signing_key !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+entries:
+  # Uses the packaged OAuth2 provider (RFC 7662 introspection): Paperless
+  # validates the login on its backend, so it can keep the client secret.
+  # The provider was previously managed by hand in the UI; these identifiers
+  # adopt it rather than creating a second, unused "Provider for Paperless".
+  - model: authentik_providers_oauth2.oauth2provider
+    identifiers:
+      name: Provider for Paperless
+    attrs:
+      name: Provider for Paperless
+      authorization_flow: *authorization_flow
+      invalidation_flow: *invalidation_flow
+      client_type: confidential
+      client_id: !Env PAPERLESS_CLIENT_ID
+      client_secret: !Env PAPERLESS_CLIENT_SECRET
+      redirect_uris:
+        - url: https://paperless.martinbjeldbak.com/accounts/oidc/authentik/login/
+          matching_mode: strict
+      grant_types:
+        - authorization_code
+        - refresh_token
+      # Paperless reads the user's claims from the ID token
+      include_claims_in_id_token: true
+      property_mappings: *property_mappings
+      signing_key: *signing_key
+
+  - model: authentik_core.application
+    identifiers:
+      slug: paperless
+    attrs:
+      name: Paperless
+      slug: paperless
+      provider: !Find [authentik_providers_oauth2.oauth2provider, [name, Provider for Paperless]]
+      policy_engine_mode: any
+      group: Productivity
+      meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/paperless-ngx.svg
+      meta_description: Document scanning and OCR archive
+      open_in_new_tab: false
