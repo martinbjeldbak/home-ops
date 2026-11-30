@@ -18,6 +18,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: icloudpd
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m

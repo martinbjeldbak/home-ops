@@ -16,7 +16,35 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  FLATE_PATH: ./kubernetes/apps
+  # renovate: datasource=github-releases depName=home-operations/flate
+  FLATE_VERSION: "0.8.1"
+
 jobs:
+  flate:
+    name: Flate
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Mise
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          cache: false
+          install: false
+
+      # --base never renders the FluxInstance root layer, so shared components are only checked by a full run
+      - name: Run Flate
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate test
+
   zizmor:
     name: Zizmor
     runs-on: ubuntu-latest
@@ -38,6 +66,7 @@ jobs:
     if: ${{ !cancelled() }}
     name: Build Success
     needs:
+      - flate
       - zizmor
     runs-on: ubuntu-latest
     permissions: {}

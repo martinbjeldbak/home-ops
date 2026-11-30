@@ -23,6 +23,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: prowlarr
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m

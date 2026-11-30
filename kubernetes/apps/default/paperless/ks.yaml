@@ -25,7 +25,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: paperless
-    namespace: flux-system
   targetNamespace: default
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
@@ -55,7 +54,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: paperless
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
   wait: true
@@ -81,7 +79,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: paperless
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
   wait: true

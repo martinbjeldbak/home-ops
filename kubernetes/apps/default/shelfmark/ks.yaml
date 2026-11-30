@@ -21,6 +21,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: shelfmark
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
