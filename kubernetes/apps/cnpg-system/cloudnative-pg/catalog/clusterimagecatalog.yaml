@@ -21,7 +21,7 @@ spec:
         # rest of the clusters instead of pinning a separate postgis build.
         - name: postgis
           image:
-            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-19-trixie@sha256:517ae0603a853b20967950adf6552fee645707ea998eb4d27092a15a5ff352a1
+            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-19-trixie@sha256:725a8d7cbf275abcdb7566323d9a78a1d0a27b059b99c1fe12f6e1bb70a7d56b
           # PostGIS links against system libraries the plain image omits.
           ld_library_path:
             - system
