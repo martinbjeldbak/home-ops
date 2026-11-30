@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ./externalsecret.yaml
   - ./glasshouse-dashboard.yaml
+  - ./glasshouse-sd.yaml
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
   - ./restore.yaml
@@ -15,6 +16,9 @@ configMapGenerator:
   - name: glasshouse-dashboard
     files:
       - glasshouse-dashboard.json=./resources/glasshouse-dashboard.json
+  - name: glasshouse-sd-configmap
+    files:
+      - sd.py=./resources/glasshouse-sd.py
   - name: flux-metrics-configmap
     files:
       - flux-metrics.yaml=./resources/flux-metrics.yaml

@@ -46,9 +46,11 @@ kind: ScrapeConfig
 metadata:
   name: glasshouse
 spec:
-  staticConfigs:
-    - targets:
-        - lg-tv.internal:8080
+  # The TV drops off the network in standby, so discover it through a probe
+  # that returns no targets while it is off instead of scraping a dead host.
+  httpSDConfigs:
+    - url: http://glasshouse-sd.o11y.svc.cluster.local:8080/targets
+      refreshInterval: 15s
   metricsPath: /api/prometheus/metrics
   scrapeInterval: 30s
   relabelings:
