@@ -29,7 +29,7 @@ entries:
       client_id: !Env PAPERLESS_CLIENT_ID
       client_secret: !Env PAPERLESS_CLIENT_SECRET
       redirect_uris:
-        - url: https://paperless.martinbjeldbak.com/accounts/oidc/authentik/login/
+        - url: https://paperless.martinbjeldbak.com/accounts/oidc/authentik/login/callback/
           matching_mode: strict
       grant_types:
         - authorization_code
