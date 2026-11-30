@@ -14,8 +14,6 @@ spec:
     name: letsencrypt-production
   privateKey:
     algorithm: ECDSA
-    size: 256
-    rotationPolicy: Always
   secretName: martinbjeldbak-com-tls
   usages:
     - digital signature
