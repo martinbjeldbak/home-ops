@@ -61,8 +61,6 @@ spec:
             envFrom:
               - secretRef:
                   name: paperless-secret
-              - secretRef:
-                  name: paperless-secret-key
             resources:
               requests:
                 cpu: 100m

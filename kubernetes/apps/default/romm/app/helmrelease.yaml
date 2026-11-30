@@ -65,8 +65,6 @@ spec:
             envFrom:
               - secretRef:
                   name: romm-secret
-              - secretRef:
-                  name: romm-auth-secret-key
             resources:
               requests:
                 cpu: 50m
