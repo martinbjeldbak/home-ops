@@ -33,6 +33,11 @@ entries:
   - model: authentik_core.group
     identifiers: {name: Romm Users}
     attrs: {name: Romm Users, is_superuser: false}
+  # Was created in the UI alongside the Shelfmark app and its access binding,
+  # and never added here; declaring it keeps the group from being orphaned.
+  - model: authentik_core.group
+    identifiers: {name: Shelfmark Users}
+    attrs: {name: Shelfmark Users, is_superuser: false}
   # Synology Users has an access binding on the Synology application, so it is
   # still in use even though the app itself is not managed by a blueprint.
   - model: authentik_core.group
