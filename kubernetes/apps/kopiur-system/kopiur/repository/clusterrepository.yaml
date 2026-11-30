@@ -23,6 +23,12 @@ spec:
       name: kopiur-repository-secret
       namespace: kopiur-system
       key: KOPIA_PASSWORD
+  execution:
+    # Run every mover in this namespace so the repository credential never has
+    # to be copied into a workload namespace. Requires the
+    # CrossNamespaceVolumeDataSource gate on apiserver, controller-manager and
+    # the csi-provisioner.
+    mode: Central
   maintenance:
     schedule:
       quick:
