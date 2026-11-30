@@ -4,7 +4,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./externalsecret.yaml
-  - ./glasshouse-dashboard.yaml
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
   - ./restore.yaml
@@ -12,9 +11,6 @@ resources:
   - ./snapshotpolicy.yaml
   - ./snapshotschedule.yaml
 configMapGenerator:
-  - name: glasshouse-dashboard
-    files:
-      - glasshouse-dashboard.json=./resources/glasshouse-dashboard.json
   - name: flux-metrics-configmap
     files:
       - flux-metrics.yaml=./resources/flux-metrics.yaml
