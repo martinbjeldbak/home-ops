@@ -48,6 +48,8 @@ spec:
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
+              - secretRef:
+                  name: karakeep-secrets
             probes:
               liveness:
                 enabled: true
@@ -91,6 +93,8 @@ spec:
             envFrom:
               - secretRef:
                   name: karakeep-secret
+              - secretRef:
+                  name: karakeep-secrets
             resources:
               requests:
                 cpu: 10m
