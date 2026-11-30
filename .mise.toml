@@ -14,7 +14,7 @@ _.file = [
 
 [tools]
 "uv" = "latest"
-"aqua:home-operations/flate" = "latest"
+"aqua:home-operations/flate" = "0.8.1"
 
 # Shell completion runs this outside the task environment, from the caller's directory.
 [task_templates.node]
