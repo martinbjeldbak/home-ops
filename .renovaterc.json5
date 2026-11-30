@@ -92,6 +92,7 @@
         commitMessageTopic: "{{{groupName}}} group",
       },
       minimumGroupSize: 5,
+      separateMinorPatch: true,
     },
     {
       description: "Mise Tools Group",
@@ -121,10 +122,18 @@
       minimumGroupSize: 2,
     },
     {
-      description: "1Password CLI is not resolvable on GitHub, bump manually",
-      matchManagers: ["mise"],
-      matchDepNames: ["1password-cli"],
+      description: "Each ClusterImageCatalog row is one Postgres major, so never move a row to the next major",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      matchUpdateTypes: ["major"],
       enabled: false,
+    },
+    {
+      description: "Postgres image rebuilds restart every database, so offer them weekly",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      matchUpdateTypes: ["digest"],
+      schedule: ["before 6am on Monday"],
     },
     // Commit message rules
     {
@@ -135,7 +144,7 @@
       description: "Title OCI chart updates as charts instead of images",
       matchManagers: ["flux"],
       matchDatasources: ["docker"],
-      matchPaths: ["**/helmrelease.yaml"],
+      matchFileNames: ["**/helmrelease.yaml"],
       semanticCommitScope: "helm",
       commitMessageTopic: "chart {{depName}}",
     },
