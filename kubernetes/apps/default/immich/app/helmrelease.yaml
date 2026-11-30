@@ -85,6 +85,8 @@ spec:
                 # renovate: datasource=github-releases depName=immich-app/immich
                 tag: v3.4.2
               resources:
+                claims:
+                  - name: gpu
                 requests:
                   cpu: 100m
                   memory: 512Mi
@@ -109,3 +111,7 @@ spec:
         cache:
           type: persistentVolumeClaim
           existingClaim: "{{ .Release.Name }}-machine-learning-cache"
+    defaultPodOptions:
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: immich-gpu

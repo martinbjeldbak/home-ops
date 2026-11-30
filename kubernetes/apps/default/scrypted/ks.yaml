@@ -6,6 +6,7 @@ metadata:
   name: scrypted
 spec:
   components:
+    - ../../../../components/gpu
     - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: rook-ceph-cluster
