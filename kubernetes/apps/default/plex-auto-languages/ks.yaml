@@ -12,6 +12,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: plex-auto-languages
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m

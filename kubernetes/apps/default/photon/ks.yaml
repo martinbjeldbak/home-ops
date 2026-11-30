@@ -23,6 +23,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: photon
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m

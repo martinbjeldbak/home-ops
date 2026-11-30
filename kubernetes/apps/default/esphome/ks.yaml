@@ -22,6 +22,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: esphome
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m

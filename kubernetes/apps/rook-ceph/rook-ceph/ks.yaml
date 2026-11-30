@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: rook-ceph
-    namespace: flux-system
   targetNamespace: rook-ceph
   timeout: 5m
 ---
@@ -54,6 +53,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: rook-ceph
-    namespace: flux-system
   targetNamespace: rook-ceph
   timeout: 15m
