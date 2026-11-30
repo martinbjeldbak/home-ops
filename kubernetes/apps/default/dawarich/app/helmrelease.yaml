@@ -68,6 +68,8 @@ spec:
             envFrom:
               - secretRef:
                   name: dawarich-secret
+              - secretRef:
+                  name: dawarich-secret-key-base
             resources:
               requests:
                 memory: "512Mi"
