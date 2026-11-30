@@ -10,29 +10,14 @@ metadata:
 # Authentik itself and deliberately omitted here.
 entries:
   - model: authentik_core.group
-    identifiers: {name: Adguard Home Users}
-    attrs: {name: Adguard Home Users, is_superuser: false}
-  - model: authentik_core.group
     identifiers: {name: Autobrr Users}
     attrs: {name: Autobrr Users, is_superuser: false}
-  - model: authentik_core.group
-    identifiers: {name: Bazarr Users}
-    attrs: {name: Bazarr Users, is_superuser: false}
   - model: authentik_core.group
     identifiers: {name: Calibre-Web Users}
     attrs: {name: Calibre-Web Users, is_superuser: false}
   - model: authentik_core.group
     identifiers: {name: Dawarich Users}
     attrs: {name: Dawarich Users, is_superuser: false}
-  - model: authentik_core.group
-    identifiers: {name: ESPHome Users}
-    attrs: {name: ESPHome Users, is_superuser: false}
-  - model: authentik_core.group
-    identifiers: {name: Grafana Users}
-    attrs: {name: Grafana Users, is_superuser: false}
-  - model: authentik_core.group
-    identifiers: {name: Home Assistant Users}
-    attrs: {name: Home Assistant Users, is_superuser: false}
   - model: authentik_core.group
     identifiers: {name: Immich Users}
     attrs: {name: Immich Users, is_superuser: false}
@@ -43,35 +28,63 @@ entries:
     identifiers: {name: Paperless Users}
     attrs: {name: Paperless Users, is_superuser: false}
   - model: authentik_core.group
-    identifiers: {name: Prowlarr Users}
-    attrs: {name: Prowlarr Users, is_superuser: false}
-  - model: authentik_core.group
-    identifiers: {name: Proxmox Backup Service Users}
-    attrs: {name: Proxmox Backup Service Users, is_superuser: false}
-  - model: authentik_core.group
-    identifiers: {name: Proxmox Users}
-    attrs: {name: Proxmox Users, is_superuser: false}
-  - model: authentik_core.group
     identifiers: {name: Qui Users}
     attrs: {name: Qui Users, is_superuser: false}
   - model: authentik_core.group
-    identifiers: {name: Radarr Users}
-    attrs: {name: Radarr Users, is_superuser: false}
-  - model: authentik_core.group
     identifiers: {name: Romm Users}
     attrs: {name: Romm Users, is_superuser: false}
+  # Was created in the UI alongside the Shelfmark app and its access binding,
+  # and never added here; declaring it keeps the group from being orphaned.
   - model: authentik_core.group
-    identifiers: {name: Sonarr Users}
-    attrs: {name: Sonarr Users, is_superuser: false}
-  - model: authentik_core.group
-    identifiers: {name: Syncthing Users}
-    attrs: {name: Syncthing Users, is_superuser: false}
+    identifiers: {name: Shelfmark Users}
+    attrs: {name: Shelfmark Users, is_superuser: false}
+  # Synology Users has an access binding on the Synology application, so it is
+  # still in use even though the app itself is not managed by a blueprint.
   - model: authentik_core.group
     identifiers: {name: Synology Users}
     attrs: {name: Synology Users, is_superuser: false}
+
+  # Leftovers from before these apps were consolidated onto authentik. None of
+  # them has an application, provider or policy binding, so nothing can consume
+  # them; they only ever granted stale memberships. `state: absent` removes the
+  # group from authentik on the next blueprint apply. Once the objects are gone
+  # this block can be dropped entirely.
   - model: authentik_core.group
+    state: absent
+    identifiers: {name: Adguard Home Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Bazarr Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: ESPHome Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Grafana Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Home Assistant Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Prowlarr Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Proxmox Backup Service Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Proxmox Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Radarr Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Sonarr Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Syncthing Users}
+  - model: authentik_core.group
+    state: absent
     identifiers: {name: Transmission Users}
-    attrs: {name: Transmission Users, is_superuser: false}
   - model: authentik_core.group
+    state: absent
     identifiers: {name: homepage}
-    attrs: {name: homepage, is_superuser: false}
