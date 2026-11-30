@@ -28,7 +28,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: dawarich
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
 ---
@@ -61,7 +60,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: dawarich
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
   wait: true
@@ -88,7 +86,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: dawarich
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
   wait: true

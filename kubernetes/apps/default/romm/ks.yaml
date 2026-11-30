@@ -28,7 +28,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: romm
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
 ---
@@ -57,7 +56,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: romm
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
   wait: true

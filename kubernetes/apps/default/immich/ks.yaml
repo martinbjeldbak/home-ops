@@ -19,7 +19,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: immich
-    namespace: flux-system
   targetNamespace: default
 
 ---
@@ -51,7 +50,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: immich
-    namespace: flux-system
   targetNamespace: default
   wait: true
 ---
@@ -76,6 +74,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: immich
-    namespace: flux-system
   targetNamespace: default
   wait: true

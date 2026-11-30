@@ -23,6 +23,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: syncthing
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
