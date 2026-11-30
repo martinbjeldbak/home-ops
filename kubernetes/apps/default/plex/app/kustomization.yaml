@@ -6,4 +6,3 @@ resources:
   - ./backendtrafficpolicy.yaml
   - ./helmrelease.yaml
   - ./prometheusrule.yaml
-  - ./resourceclaimtemplate.yaml
