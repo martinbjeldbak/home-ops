@@ -86,7 +86,7 @@ spec:
                     values: ["k8s-2"]
       resourceClaims:
         - name: gpu
-          resourceClaimTemplateName: scrypted
+          resourceClaimTemplateName: scrypted-gpu
     service:
       app:
         ports:
