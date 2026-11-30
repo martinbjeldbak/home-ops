@@ -16,6 +16,7 @@ configMapGenerator:
       - dawarich.yaml=./blueprints/dawarich.yaml
       - immich.yaml=./blueprints/immich.yaml
       - karakeep.yaml=./blueprints/karakeep.yaml
+      - paperless.yaml=./blueprints/paperless.yaml
       - qui.yaml=./blueprints/qui.yaml
       - romm.yaml=./blueprints/romm.yaml
       - shelfmark.yaml=./blueprints/shelfmark.yaml

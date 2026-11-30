@@ -40,6 +40,9 @@ entries:
     identifiers: {name: Karakeep Users}
     attrs: {name: Karakeep Users, is_superuser: false}
   - model: authentik_core.group
+    identifiers: {name: Paperless Users}
+    attrs: {name: Paperless Users, is_superuser: false}
+  - model: authentik_core.group
     identifiers: {name: Prowlarr Users}
     attrs: {name: Prowlarr Users, is_superuser: false}
   - model: authentik_core.group
