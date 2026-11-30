@@ -5,13 +5,13 @@ kind: HelmRelease
 metadata:
   name: coredns
 spec:
-  interval: 1h
   chart:
     kind: OCIRepository
     spec:
       url: oci://ghcr.io/coredns/charts/coredns
       ref:
         tag: 1.50.8
+  interval: 1h
   values:
     image:
       repository: mirror.gcr.io/coredns/coredns

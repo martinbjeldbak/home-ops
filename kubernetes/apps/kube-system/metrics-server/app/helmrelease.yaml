@@ -5,13 +5,13 @@ kind: HelmRelease
 metadata:
   name: metrics-server
 spec:
-  interval: 1h
   chart:
     kind: OCIRepository
     spec:
       url: oci://ghcr.io/home-operations/charts-mirror/metrics-server
       ref:
         tag: 3.14.0
+  interval: 1h
   values:
     args:
       - --kubelet-insecure-tls

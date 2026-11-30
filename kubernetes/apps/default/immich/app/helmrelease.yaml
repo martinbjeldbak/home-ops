@@ -5,13 +5,13 @@ kind: HelmRelease
 metadata:
   name: immich
 spec:
-  interval: 1h
   chart:
     kind: OCIRepository
     spec:
       url: oci://ghcr.io/immich-app/immich-charts/immich
       ref:
         tag: 0.13.4
+  interval: 1h
   install:
     remediation:
       retries: 3
