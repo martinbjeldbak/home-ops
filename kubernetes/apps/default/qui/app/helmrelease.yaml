@@ -34,6 +34,8 @@ spec:
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
+              - secretRef:
+                  name: qui-session-secret
             probes:
               liveness: &probes
                 enabled: true
