@@ -24,7 +24,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: home-assistant
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
 ---
@@ -47,6 +46,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: home-assistant
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
