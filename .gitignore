@@ -16,14 +16,5 @@ talosconfig
 .bin
 # Ansible
 .venv*
-# Taskfile
-.task
-# Brew
-Brewfile.lock.json
 # intellij
 .idea
-# wiki
-wiki
-# Bootstrap
-/config.yaml
-hack/cloud-config.yaml
