@@ -27,7 +27,7 @@ spec:
               TZ: Australia/Sydney
             envFrom:
               - secretRef:
-                  name: "{{ .Release.Name }}-secret"
+                  name: sabnzbd-secret-key
             probes:
               liveness:
                 enabled: true
