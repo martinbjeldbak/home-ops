@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: silence-operator
-    namespace: flux-system
   targetNamespace: o11y
   timeout: 5m
 ---
@@ -37,6 +36,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: silence-operator
-    namespace: flux-system
   targetNamespace: o11y
   timeout: 5m

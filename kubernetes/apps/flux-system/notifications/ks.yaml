@@ -11,5 +11,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: notifications
-    namespace: flux-system
   targetNamespace: flux-system

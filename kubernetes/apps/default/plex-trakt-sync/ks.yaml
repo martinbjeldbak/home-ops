@@ -15,6 +15,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: plex-trakt-sync
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m

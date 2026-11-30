@@ -11,5 +11,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: csi-driver-nfs
-    namespace: flux-system
   targetNamespace: kube-system

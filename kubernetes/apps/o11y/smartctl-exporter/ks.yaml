@@ -12,6 +12,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: smartctl-exporter
-    namespace: flux-system
   targetNamespace: o11y
   timeout: 5m

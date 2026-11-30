@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: flux-operator
-    namespace: flux-system
   targetNamespace: flux-system
   timeout: 5m
 ---
@@ -36,5 +35,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: flux-operator
-    namespace: flux-system
   targetNamespace: flux-system

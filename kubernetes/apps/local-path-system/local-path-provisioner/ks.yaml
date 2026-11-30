@@ -11,6 +11,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: local-path-provisioner
-    namespace: flux-system
   targetNamespace: local-path-system
   wait: true

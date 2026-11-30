@@ -22,6 +22,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: calibre-web-automated
-    namespace: flux-system
   targetNamespace: default
   timeout: 5m
