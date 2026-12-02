@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/rancher/local-path-provisioner/charts/local-path-provisioner
       ref:
-        tag: 0.0.37
+        tag: 0.0.38
   interval: 1h
   values:
     storageClass:
