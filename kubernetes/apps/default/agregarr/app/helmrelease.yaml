@@ -21,8 +21,8 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/agregarr/agregarr
-              tag: v2.4.2@sha256:5f1390bc43fefbbfb67f38a7a8dd65b4086c1f187a37c8df5c6020a498e5d1b5
+              repository: docker.io/bitr8/agregarr
+              tag: 2.14.0@sha256:74a27e01e30516a1c29401ef1aed9f6ecc79a844d3f61132853ea78cd3fb47ca
             env:
               PORT: &port 80
               TZ: Australia/Sydney
@@ -92,3 +92,5 @@ spec:
     persistence:
       tmp:
         type: emptyDir
+        globalMounts:
+          - path: /tmp
