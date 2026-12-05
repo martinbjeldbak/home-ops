@@ -42,11 +42,12 @@ graph LR
    Nodes that are already configured are skipped, so the stage is idempotent.
 2. **k8s** - Runs `talosctl bootstrap` against the controller, retrying until
    etcd reports the cluster already exists.
-3. **kubeconfig** - Fetches the kubeconfig with `talosctl kubeconfig`, then
-   rewrites the server address to the controller's node IP: the generated
-   `https://k8s.internal:6443` points at the Cilium VIP, which does not
-   exist yet. The final stage re-fetches the kubeconfig so the endpoint
-   returns to `k8s.internal` once Cilium is serving it.
+3. **kubeconfig** - Fetches the kubeconfig with `talosctl kubeconfig`. The
+   `--direct` flag then sets the server address to the first endpoint in
+   `talosconfig`: the generated `https://k8s.internal:6443` points at the
+   Cilium VIP, which does not exist yet. The final stage re-fetches the
+   kubeconfig without `--direct` so the endpoint returns to `k8s.internal`
+   once Cilium is serving it.
 4. **base** - Waits for every control plane apiserver to answer `/readyz`
    and for nodes to register (they stay `Ready=False` until the CNI is
    installed), then applies:
