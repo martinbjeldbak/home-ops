@@ -6,3 +6,4 @@ resources:
   - ./helmrelease.yaml
   - ./httproute.yaml
   - ./rolebinding.yaml
+  - ./ui-session-reader.yaml
