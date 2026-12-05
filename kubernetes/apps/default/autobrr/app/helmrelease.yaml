@@ -24,6 +24,7 @@ spec:
               repository: ghcr.io/autobrr/autobrr
               tag: v1.92.0@sha256:31e3bddf14c9e9ade98610b3f105626dbc67e99b9574e03f3c3866dac01f5fb4
             env:
+              TZ: Australia/Sydney
               AUTOBRR__HOST: 0.0.0.0
               AUTOBRR__PORT: &port 80
               AUTOBRR__METRICS_ENABLED: true
@@ -35,6 +36,7 @@ spec:
               AUTOBRR__OIDC_ISSUER: https://auth.martinbjeldbak.com/application/o/autobrr/
               AUTOBRR__OIDC_REDIRECT_URL: https://autobrr.martinbjeldbak.com/api/auth/oidc/callback
               AUTOBRR__OIDC_DISABLE_BUILT_IN_LOGIN: true
+              AUTOBRR__OIDC_ALLOWED_SUBJECT: 6504e6b009c19d3e8eafb560b444c673a66fca361ffd5efd0cb1476e3dff6590
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
@@ -47,7 +49,7 @@ spec:
                     path: /api/healthz/liveness
                     port: *port
                   periodSeconds: 20
-                  timeoutSeconds: 30
+                  timeoutSeconds: 5
               readiness:
                 enabled: true
                 custom: true
@@ -56,7 +58,7 @@ spec:
                     path: /api/healthz/readiness
                     port: *port
                   periodSeconds: 20
-                  timeoutSeconds: 30
+                  timeoutSeconds: 5
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
