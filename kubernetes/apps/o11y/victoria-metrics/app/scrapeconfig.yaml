@@ -46,6 +46,8 @@ kind: ScrapeConfig
 metadata:
   name: garage
 spec:
+  scrapeInterval: 60s
+  scrapeTimeout: 30s
   staticConfigs:
     - targets:
         - alderaan.internal:3903
