@@ -8,7 +8,7 @@ spec:
   components:
     - ../../../../components/gpu
     - ../../../../components/kopiur/statefulset
-    # # - ../../../../components/zeroscaler
+    - ../../../../components/zeroscaler
   dependsOn:
     - name: intel-gpu-resource-driver
       namespace: kube-system

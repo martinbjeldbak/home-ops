@@ -8,6 +8,7 @@ spec:
   components:
     - ../../../../components/gpu
     - ../../../../components/kopiur/statefulset
+    - ../../../../components/zeroscaler
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph
