@@ -22,7 +22,8 @@ spec:
   path: ./kubernetes/apps/default/immich/app
   postBuild:
     substitute:
-      APP: immich
+      APP: immich-server
+      CONTROLLER: Deployment
   prune: true
   sourceRef:
     kind: ExternalArtifact
