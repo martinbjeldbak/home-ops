@@ -22,7 +22,9 @@ spec:
   path: ./kubernetes/apps/default/immich/app
   postBuild:
     substitute:
-      APP: immich
+      # The immich chart names its server Deployment immich-server, and APP also names the HPA.
+      APP: immich-server
+      CONTROLLER: Deployment
   prune: true
   sourceRef:
     kind: ExternalArtifact
