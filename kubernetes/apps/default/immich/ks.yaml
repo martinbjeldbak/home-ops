@@ -8,6 +8,7 @@ metadata:
 spec:
   components:
     - ../../../../components/gpu
+    - ../../../../components/zeroscaler
   dependsOn:
     - name: intel-gpu-resource-driver
       namespace: kube-system
