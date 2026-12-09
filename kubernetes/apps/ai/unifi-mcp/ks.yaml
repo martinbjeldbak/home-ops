@@ -6,9 +6,9 @@ metadata:
   name: unifi-mcp
 spec:
   interval: 1h
-  path: ./kubernetes/apps/default/unifi-mcp/app
+  path: ./kubernetes/apps/ai/unifi-mcp/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
     name: unifi-mcp
-  targetNamespace: default
+  targetNamespace: ai
