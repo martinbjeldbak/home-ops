@@ -84,8 +84,22 @@ spec:
             - receiver: pushover
               matchers: ['severity = "critical"']
         inhibit_rules:
+          # A critical and its warning are the same alert in two shapes. For the
+          # network rules the critical one only covers a single interface, so it
+          # must not silence warnings for the rest of the host.
           - equal: ["alertname", "namespace"]
-            source_matchers: ['severity = "critical"']
+            source_matchers:
+              [
+                'severity = "critical"',
+                'alertname !~ "NetworkReceiveErrors"',
+              ]
+            target_matchers: ['severity = "warning"']
+          - equal: ["alertname", "namespace", "instance", "device"]
+            source_matchers:
+              [
+                'severity = "critical"',
+                'alertname =~ "NetworkReceiveErrors"',
+              ]
             target_matchers: ['severity = "warning"']
         receivers:
           - name: blackhole
@@ -327,6 +341,40 @@ spec:
                 annotations:
                   summary: There are {{ $value }} containers pulling from Dockerhub. This may lead to rate limiting.
                 expr: count(time() - container_last_seen{image=~"(docker.io).*",container!=""} < 30) > 100
+                labels:
+                  severity: critical
+      # Warnings on any error, plus a critical that also needs a meaningful error
+      # rate, so a single dropped frame does not page. keep_firing_for keeps a
+      # one-off burst of a few errors from resolving and re-firing immediately.
+      network-rules:
+        groups:
+          - name: network
+            rules:
+              - alert: NetworkReceiveErrors
+                annotations:
+                  summary: Interface {{$labels.device}} on {{$labels.instance}} reported {{$value | humanize}} receive errors in one hour
+                expr: increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"en[op].+"}[1h]) > 0
+                keep_firing_for: 6h
+                labels:
+                  severity: warning
+              - alert: NetworkReceiveErrors
+                annotations:
+                  summary: Interface {{$labels.device}} on {{$labels.instance}} dropped {{$value | humanizePercentage}} of received packets as errors in the last 15 minutes
+                expr: |-
+                  increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"en[op].+"}[15m])
+                  /
+                  (
+                    increase_prometheus(node_network_receive_packets_total{job="node-exporter",device=~"en[op].+"}[15m])
+                    + increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"en[op].+"}[15m])
+                  ) > 0.0001
+                  and
+                  increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"en[op].+"}[15m]) > 100
+                labels:
+                  severity: critical
+              - alert: NetworkLinkFlap
+                annotations:
+                  summary: Interface {{$labels.device}} on {{$labels.instance}} lost or regained its link in the last 15 minutes
+                expr: increase_prometheus(node_network_carrier_changes_total{job="node-exporter",device=~"en[op].+"}[15m]) > 0 and on (instance) (time() - node_boot_time_seconds{job="node-exporter"}) > 3600
                 labels:
                   severity: critical
       oom-rules:
