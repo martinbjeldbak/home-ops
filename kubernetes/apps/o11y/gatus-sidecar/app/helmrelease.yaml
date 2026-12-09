@@ -19,6 +19,12 @@ spec:
       delayStartSeconds: "5"
       env:
         TZ: Australia/Sydney
+      extraEnv:
+        - name: POSTGRES_URI
+          valueFrom:
+            secretKeyRef:
+              name: gatus-postgres-app
+              key: uri
     sidecar:
       kinds:
         httproute:
@@ -44,11 +50,6 @@ spec:
       items:
         - key: config.yaml
           path: config.yaml
-    persistence:
-      enabled: true
-      storageClass: ceph-block
-      accessMode: ReadWriteOnce
-      size: 5Gi
     resources:
       requests:
         cpu: 100m
