@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/sirkirby/unifi-network-mcp
-              tag: 0.54.0@sha256:43184deecedad9fd2eb30798f0d588a8781bfbdfd071e7a9a9d55d9b42003553
+              tag: 0.57.1@sha256:681ef137540e8691967bc94bf2cf2a7e41aab2991bf4aff107ab4fa48cef4aa6
             env:
               TZ: Australia/Sydney
               UNIFI_HOST: unifi.internal
