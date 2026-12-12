@@ -3,6 +3,7 @@
 Thumbs.db
 # k8s
 kubeconfig
+mise.local.toml
 talosconfig
 .decrypted~*.yaml
 .config.env
