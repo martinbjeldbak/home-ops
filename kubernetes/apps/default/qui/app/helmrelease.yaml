@@ -27,10 +27,6 @@ spec:
               QUI__HOST: 0.0.0.0
               QUI__PORT: &port 80
               TZ: Australia/Sydney
-              # No authentication in the app, same as onedr0p's config: the
-              # CIDR list is deliberately unrestricted because qui sees the
-              # client address resolved through X-Forwarded-For, not the
-              # envoy-internal pod IP.
               QUI__AUTH_DISABLED: true
               QUI__I_ACKNOWLEDGE_THIS_IS_A_BAD_IDEA: true
               QUI__AUTH_DISABLED_ALLOWED_CIDRS: 0.0.0.0/0
