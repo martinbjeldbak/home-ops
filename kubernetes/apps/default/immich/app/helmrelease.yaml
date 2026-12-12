@@ -13,10 +13,14 @@ spec:
         tag: 0.13.4
   interval: 1h
   install:
+    # chart 0.13.4 (bjw-s common 5.2.1) has a remote $ref in values.schema.json,
+    # which Helm 4 refuses to resolve. Drop this once the chart inlines its schema.
+    disableSchemaValidation: true
     remediation:
       retries: 3
   upgrade:
     cleanupOnFail: true
+    disableSchemaValidation: true
     remediation:
       strategy: rollback
       retries: 3
