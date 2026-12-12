@@ -1,0 +1,34 @@
+---
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+version: 1
+metadata:
+  name: Retired applications
+# Authentik is no longer the identity provider for autobrr and qui: both have
+# their own login form, and the shared internal gateway is the boundary. Their
+# OIDC providers and applications were previously created by the autobrr.yaml
+# and qui.yaml blueprints, which are gone; these tombstones stop the objects
+# from lingering in the UI.
+#
+# Identifiers are used instead of !Find so an already-deleted object is a
+# no-op rather than a failed apply. Applications are listed before their
+# providers because the application references the provider.
+#
+# Once the objects are gone this file can be dropped entirely.
+entries:
+  - model: authentik_core.application
+    state: absent
+    identifiers:
+      slug: autobrr
+  - model: authentik_core.application
+    state: absent
+    identifiers:
+      slug: qui
+
+  - model: authentik_providers_oauth2.oauth2provider
+    state: absent
+    identifiers:
+      name: Provider for Autobrr
+  - model: authentik_providers_oauth2.oauth2provider
+    state: absent
+    identifiers:
+      name: Provider for Qui

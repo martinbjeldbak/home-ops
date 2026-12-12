@@ -11,15 +11,14 @@ configMapGenerator:
       - session.yaml=./blueprints/session.yaml
       - scopes.yaml=./blueprints/scopes.yaml
       - groups.yaml=./blueprints/groups.yaml
-      - autobrr.yaml=./blueprints/autobrr.yaml
       - calibre-web.yaml=./blueprints/calibre-web.yaml
       - dawarich.yaml=./blueprints/dawarich.yaml
       - immich.yaml=./blueprints/immich.yaml
       - karakeep.yaml=./blueprints/karakeep.yaml
       - paperless.yaml=./blueprints/paperless.yaml
-      - qui.yaml=./blueprints/qui.yaml
       - romm.yaml=./blueprints/romm.yaml
       - shelfmark.yaml=./blueprints/shelfmark.yaml
+      - retired.yaml=./blueprints/retired.yaml
 generatorOptions:
   disableNameSuffixHash: true
   annotations:

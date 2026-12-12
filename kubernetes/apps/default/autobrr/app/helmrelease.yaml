@@ -32,14 +32,8 @@ spec:
               AUTOBRR__METRICS_PORT: &metricsPort 9094
               AUTOBRR__CHECK_FOR_UPDATES: false
               AUTOBRR__LOG_LEVEL: INFO
-              AUTOBRR__OIDC_ENABLED: true
-              AUTOBRR__OIDC_ISSUER: https://auth.martinbjeldbak.com/application/o/autobrr/
-              AUTOBRR__OIDC_REDIRECT_URL: https://autobrr.martinbjeldbak.com/api/auth/oidc/callback
-              AUTOBRR__OIDC_DISABLE_BUILT_IN_LOGIN: true
-              AUTOBRR__OIDC_ALLOWED_SUBJECT: 6504e6b009c19d3e8eafb560b444c673a66fca361ffd5efd0cb1476e3dff6590
-            envFrom:
-              - secretRef:
-                  name: "{{ .Release.Name }}-secret"
+            # Built-in authentication only. The client ID/secret lived in the
+            # autobrr-secret ExternalSecret, which was removed with OIDC.
             probes:
               liveness:
                 enabled: true

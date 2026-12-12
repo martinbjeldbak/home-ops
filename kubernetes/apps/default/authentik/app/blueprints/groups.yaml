@@ -10,9 +10,6 @@ metadata:
 # Authentik itself and deliberately omitted here.
 entries:
   - model: authentik_core.group
-    identifiers: {name: Autobrr Users}
-    attrs: {name: Autobrr Users, is_superuser: false}
-  - model: authentik_core.group
     identifiers: {name: Calibre-Web Users}
     attrs: {name: Calibre-Web Users, is_superuser: false}
   - model: authentik_core.group
@@ -28,9 +25,6 @@ entries:
     identifiers: {name: Paperless Users}
     attrs: {name: Paperless Users, is_superuser: false}
   - model: authentik_core.group
-    identifiers: {name: Qui Users}
-    attrs: {name: Qui Users, is_superuser: false}
-  - model: authentik_core.group
     identifiers: {name: Romm Users}
     attrs: {name: Romm Users, is_superuser: false}
   # Was created in the UI alongside the Shelfmark app and its access binding,
@@ -43,6 +37,16 @@ entries:
   - model: authentik_core.group
     identifiers: {name: Synology Users}
     attrs: {name: Synology Users, is_superuser: false}
+
+  # These two apps no longer use Authentik at all (see retired.yaml), so
+  # nothing can consume their access groups any more. `state: absent` removes
+  # them on the next blueprint apply; drop the block once that has happened.
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Autobrr Users}
+  - model: authentik_core.group
+    state: absent
+    identifiers: {name: Qui Users}
 
   # Leftovers from before these apps were consolidated onto authentik. None of
   # them has an application, provider or policy binding, so nothing can consume
