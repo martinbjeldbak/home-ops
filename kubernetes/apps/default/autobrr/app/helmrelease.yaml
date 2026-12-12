@@ -34,7 +34,7 @@ spec:
               AUTOBRR__LOG_LEVEL: INFO
               AUTOBRR__AUTH_DISABLED: true
               AUTOBRR__AUTH_DISABLED_ACKNOWLEDGEMENT: I_ACKNOWLEDGE_THIS_IS_A_BAD_IDEA
-              AUTOBRR__AUTH_ALLOWED_PEER_CIDRS: 10.42.0.0/16,192.168.69.0/24
+              AUTOBRR__AUTH_ALLOWED_PEER_CIDRS: 10.42.0.0/16,192.168.42.0/24
               AUTOBRR__AUTH_ALLOWED_HOSTS: autobrr.default.svc.cluster.local
               AUTOBRR__CORS_ALLOWED_ORIGINS: https://autobrr.martinbjeldbak.com
             probes:
