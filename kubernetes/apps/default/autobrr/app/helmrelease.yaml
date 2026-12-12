@@ -32,8 +32,11 @@ spec:
               AUTOBRR__METRICS_PORT: &metricsPort 9094
               AUTOBRR__CHECK_FOR_UPDATES: false
               AUTOBRR__LOG_LEVEL: INFO
-            # Built-in authentication only. The client ID/secret lived in the
-            # autobrr-secret ExternalSecret, which was removed with OIDC.
+              AUTOBRR__AUTH_DISABLED: true
+              AUTOBRR__AUTH_DISABLED_ACKNOWLEDGEMENT: I_ACKNOWLEDGE_THIS_IS_A_BAD_IDEA
+              AUTOBRR__AUTH_ALLOWED_PEER_CIDRS: 10.42.0.0/16,192.168.69.0/24
+              AUTOBRR__AUTH_ALLOWED_HOSTS: autobrr.default.svc.cluster.local
+              AUTOBRR__CORS_ALLOWED_ORIGINS: https://autobrr.martinbjeldbak.com
             probes:
               liveness:
                 enabled: true
