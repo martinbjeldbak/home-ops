@@ -16,6 +16,7 @@ configMapGenerator:
       - immich.yaml=./blueprints/immich.yaml
       - karakeep.yaml=./blueprints/karakeep.yaml
       - paperless.yaml=./blueprints/paperless.yaml
+      - romm.yaml=./blueprints/romm.yaml
       - shelfmark.yaml=./blueprints/shelfmark.yaml
       - retired.yaml=./blueprints/retired.yaml
 generatorOptions:

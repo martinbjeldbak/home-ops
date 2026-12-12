@@ -3,11 +3,11 @@
 version: 1
 metadata:
   name: Retired applications
-# Authentik is no longer the identity provider for autobrr, qui and romm: each
-# of them has its own login form, and the shared internal gateway is the
-# boundary. Their OIDC providers and applications were previously created by
-# the autobrr.yaml / qui.yaml / romm.yaml blueprints, which are gone; these
-# tombstones stop the objects from lingering in the UI.
+# Authentik is no longer the identity provider for autobrr and qui: both have
+# their own login form, and the shared internal gateway is the boundary. Their
+# OIDC providers and applications were previously created by the autobrr.yaml
+# and qui.yaml blueprints, which are gone; these tombstones stop the objects
+# from lingering in the UI.
 #
 # Identifiers are used instead of !Find so an already-deleted object is a
 # no-op rather than a failed apply. Applications are listed before their
@@ -23,10 +23,6 @@ entries:
     state: absent
     identifiers:
       slug: qui
-  - model: authentik_core.application
-    state: absent
-    identifiers:
-      slug: romm
 
   - model: authentik_providers_oauth2.oauth2provider
     state: absent
@@ -36,7 +32,3 @@ entries:
     state: absent
     identifiers:
       name: Provider for Qui
-  - model: authentik_providers_oauth2.oauth2provider
-    state: absent
-    identifiers:
-      name: Provider for Romm
