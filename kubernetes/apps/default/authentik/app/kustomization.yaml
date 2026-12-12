@@ -18,7 +18,6 @@ configMapGenerator:
       - paperless.yaml=./blueprints/paperless.yaml
       - romm.yaml=./blueprints/romm.yaml
       - shelfmark.yaml=./blueprints/shelfmark.yaml
-      - retired.yaml=./blueprints/retired.yaml
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
