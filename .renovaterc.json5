@@ -118,6 +118,15 @@
       matchUpdateTypes: ["major"],
       enabled: false,
     },
+    {
+      // 2.4.4 only bumps appVersion to 1.8.5, which 1Password publishes to
+      // Docker Hub but not to ghcr.io, so our image overrides 404 and Flux
+      // rolls the upgrade back. Drop this once ghcr.io has a 1.8.5 tag.
+      description: "Skip 1password/connect chart 2.4.4 until ghcr.io publishes 1.8.5",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/1password/connect"],
+      allowedVersions: "!=2.4.4",
+    },
     // Commit message rules
     {
       // The flux manager also extracts HelmRelease values images, so the chart's
