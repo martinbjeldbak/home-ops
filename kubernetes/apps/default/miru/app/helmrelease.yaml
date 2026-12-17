@@ -39,6 +39,11 @@ spec:
         - key: PLEX
           type: plex
           url: http://plex.default.svc.cluster.local:32400
+    integrations:
+      seerr:
+        enabled: true
+    updateCheck:
+      enabled: false
     persistence:
       storageClassName: ceph-block
       size: 5Gi
