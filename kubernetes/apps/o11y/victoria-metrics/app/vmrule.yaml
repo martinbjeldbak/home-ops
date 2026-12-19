@@ -11,18 +11,19 @@ spec:
       interval: 5m
       rules:
         - alert: SyslogNotShipping
-          # A host that only logs during working hours must not read as silent.
-          # Bucket by hour first, then require at least half a day of history and
-          # no lines in the last three hours. The 3h window and 7d3h lookback keep
-          # the two counts from drifting apart at the bucket edge.
+          # Noisy hosts shouldn't flap this: some hosts only log sporadically
+          # (the NAS can go ~11h between lines). Require at least half a day of
+          # history in the last 8d and a full 24h with no lines. The 24h window
+          # and 8d lookback keep the two counts from drifting apart at the
+          # bucket edge.
           expr: >-
-            _time:7d3h {hostname=~".+"} -cef.version:*
+            _time:8d {hostname=~".+"} -cef.version:*
             | stats by (hostname, _time:1h) count() lines
-            | stats by (hostname) count() active_hours, count() if (_time:3h) recent_hours
+            | stats by (hostname) count() active_hours, count() if (_time:24h) recent_hours
             | filter active_hours:>=12 recent_hours:=0
             | fields hostname, recent_hours
           annotations:
             summary: >-
-              {{ $labels.hostname }} sent no syslog to VictoriaLogs for at least 2 hours
+              {{ $labels.hostname }} sent no syslog to VictoriaLogs for at least 24 hours
           labels:
             severity: critical
