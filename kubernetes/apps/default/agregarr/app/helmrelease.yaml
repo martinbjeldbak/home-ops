@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: docker.io/bitr8/agregarr
-              tag: 2.15.0@sha256:74a95094a50cd453f91ba80c24258b058a27f9c5e9282a777b06fe8331b38ecc
+              tag: 2.15.1@sha256:3c334473ca6140011573127354a7c67fccd308a590aad1fe869765e2bdd68581
             env:
               PORT: &port 80
               TZ: Australia/Sydney
