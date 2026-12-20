@@ -57,6 +57,12 @@ spec:
               globalMounts:
                 - path: /var/syncthing
     defaultPodOptions:
+      # Run on the host network so Syncthing announces a LAN-reachable address
+      # (the node's 192.168.42.x) instead of its pod IP, which lives in the
+      # cluster CIDR and cannot be dialled by LAN clients. This lets peers find
+      # the NAS over discovery rather than needing the LB address hardcoded.
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
       securityContext:
         runAsNonRoot: false
         runAsUser: 1000
