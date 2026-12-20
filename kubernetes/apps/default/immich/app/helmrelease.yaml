@@ -13,17 +13,10 @@ spec:
         tag: 0.14.0
   interval: 1h
   install:
-    # TODO: drop both disableSchemaValidation flags once immich-charts inlines the
-    # bjw-s common schema. Helm 4 denies the remote $ref in chart 0.13.4's
-    # values.schema.json (GHSA-93vf-7wpc-3qjq), so installs and upgrades fail.
-    # https://github.com/immich-app/immich-charts/issues/428
-    disableSchemaValidation: true
     remediation:
       retries: 3
   upgrade:
     cleanupOnFail: true
-    # See the note on install.
-    disableSchemaValidation: true
     remediation:
       strategy: rollback
       retries: 3
