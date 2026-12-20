@@ -15,5 +15,3 @@ spec:
   privateKey:
     algorithm: ECDSA
   secretName: martinbjeldbak-com-tls
-  usages:
-    - digital signature
