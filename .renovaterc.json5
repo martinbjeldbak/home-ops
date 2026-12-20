@@ -112,6 +112,17 @@
       minimumGroupSize: 2,
     },
     {
+      description: "Immich Group",
+      groupName: "immich",
+      matchPackageNames: [
+        "/^ghcr\\.io\\/immich-app\\//",
+        "immich-app/immich",
+      ],
+      group: {
+        commitMessageTopic: "{{{groupName}}} group",
+      },
+    },
+    {
       description: "Each ClusterImageCatalog row is one Postgres major, so never move a row to the next major",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
