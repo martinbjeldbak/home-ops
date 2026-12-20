@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/immich-app/immich-charts/immich
       ref:
-        tag: 0.13.4
+        tag: 0.14.0
   interval: 1h
   install:
     # TODO: drop both disableSchemaValidation flags once immich-charts inlines the
