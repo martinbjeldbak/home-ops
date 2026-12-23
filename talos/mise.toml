@@ -44,7 +44,7 @@ role="controlplane"
 if [[ -f "nodes/workers/${usage_node}.yaml.j2" ]]; then
     role="workers"
 fi
-cluster="$(mise run //:template cluster.yaml.j2 -D "schematic=${schematic}")"
+cluster="$(mise run //:template cluster.yaml.j2 -D "schematic=${schematic}" -D "node=${usage_node}")"
 role_patch="$(mise run //:template "${role}.yaml.j2")"
 node_patch="$(mise run //:template "nodes/${role}/${usage_node}.yaml.j2")"
 talosctl machineconfig patch <(printf '%s\n' "$cluster") \
@@ -101,6 +101,16 @@ image="$(mise run //talos:machine-image "$usage_node")"
 talosctl -n "$usage_node" upgrade -i "$image" -m powercycle --timeout=10m "${args[@]}"
 '''
 
+[tasks.validate]
+description = "Validate every node's rendered config"
+run = '''
+for node in nodes/*/*.yaml.j2; do
+    mise run //:log info "Validating" node "$(basename "$node" .yaml.j2)"
+    mise run //talos:render-config "$(basename "$node" .yaml.j2)" |
+        talosctl validate --strict --mode metal --config /dev/stdin
+done
+'''
+
 [tasks.schematic-file]
 hide = true
 usage = 'arg "[node]"'
@@ -128,5 +138,5 @@ hide = true
 usage = 'arg "[node]"'
 run = '''
 schematic="$(mise run //talos:schematic-id "${usage_node:-}")"
-mise run //:template cluster.yaml.j2 -D "schematic=${schematic}" | yq -r -e 'select(.kind == "UnattendedInstallConfig") | .installer.image'
+mise run //:template cluster.yaml.j2 -D "schematic=${schematic}" -D "node=${usage_node:-}" | yq -r -e 'select(.kind == "UnattendedInstallConfig") | .installer.image'
 '''
