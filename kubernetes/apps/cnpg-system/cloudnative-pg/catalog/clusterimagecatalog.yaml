@@ -3,12 +3,20 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: ClusterImageCatalog
 metadata:
-  name: postgresql
+  name: postgresql-minimal
 spec:
   images:
     - major: 19
-      image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie
+      image: ghcr.io/cloudnative-pg/postgresql:19.0-minimal-trixie
       extensions:
+        # The minimal operand does not bundle any third-party extension, so
+        # every extension a database creates is mounted from an image below.
+        # The mount is named for the image; the control files it provides
+        # decide what `CREATE EXTENSION` can resolve, so pgvector serves
+        # `vector` and the pgsty image serves `vchord`.
+        - name: pgvector
+          image:
+            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-19-trixie
         # The pgsty image is laid out the way CNPG mounts an extension image
         # (lib/ and share/ at the image root), so it needs no library or
         # control-file paths of its own.
@@ -21,7 +29,8 @@ spec:
         - name: postgis
           image:
             reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-19-trixie
-          # PostGIS links against system libraries the plain image omits.
+          # PostGIS links against system libraries the plain image omits; this
+          # image carries them in its own system/ directory.
           ld_library_path:
             - system
           # GDAL and PROJ data directories the raster functions load at runtime.

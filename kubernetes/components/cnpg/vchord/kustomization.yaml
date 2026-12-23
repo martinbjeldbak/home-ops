@@ -14,6 +14,9 @@ patches:
       spec:
         postgresql:
           extensions:
+            # Memini and Immich also create `vector`, which the minimal operand
+            # image no longer has baked in.
+            - name: pgvector
             - name: vchord
           shared_preload_libraries:
             - vchord
