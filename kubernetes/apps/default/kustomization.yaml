@@ -16,8 +16,8 @@ resources:
   - ./autobrr/ks.yaml
   - ./bazarr/ks.yaml
   - ./calibre-web-automated/ks.yaml
+  - ./cleanrr/ks.yaml
   - ./dawarich/ks.yaml
-  - ./deduparr/ks.yaml
   - ./epicgames/ks.yaml
   - ./esphome/ks.yaml
   - ./flaresolverr/ks.yaml
