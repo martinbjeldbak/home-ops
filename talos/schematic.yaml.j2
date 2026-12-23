@@ -1,11 +1,15 @@
 ---
 customization:
   extraKernelArgs:
+    - -selinux # Disable SELinux (removes Talos' default selinux=1)
+    - audit=0 # Disable kernel audit
     - i915.enable_guc=3 # Intel iGPU (load GuC + HuC firmware for HW transcode)
     - intel_iommu=on # PCI Passthrough
     - iommu=pt # PCI Passthrough
     - mitigations=off # Disable CPU speculative-exec mitigations (trusted single-tenant homelab)
+    - selinux=0 # Disable SELinux
     - sysctl.kernel.kexec_load_disabled=1 # Harden kexec
+    - talos.auditd.disabled=1 # Disable Talos auditd (pairs with audit=0)
   systemExtensions:
     officialExtensions:
       - siderolabs/i915 # Intel iGPU
