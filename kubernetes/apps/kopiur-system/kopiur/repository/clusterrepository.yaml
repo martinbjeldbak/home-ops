@@ -41,6 +41,10 @@ spec:
       # applies twice: kopia caps the index-blobs cache at the same size.
       contentCacheSizeMb: 512
       metadataCacheSizeMb: 1024
+    # Mover jobs carry a stable label so NetworkPolicies and monitoring can
+    # select them without matching on the generated pod name.
+    podLabels:
+      app.kubernetes.io/name: kopiur-mover
   parameters:
     epoch:
       minDuration: 1h
