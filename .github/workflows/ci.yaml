@@ -20,6 +20,10 @@ env:
   FLATE_PATH: ./kubernetes/apps
   # renovate: datasource=github-releases depName=home-operations/flate
   FLATE_VERSION: "0.8.2"
+  # renovate: datasource=github-releases depName=mitsuhiko/minijinja
+  MINIJINJA_VERSION: "3.1.0"
+  # renovate: datasource=custom.talos-factory depName=siderolabs/talos
+  TALOS_VERSION: v1.15.0
 
 jobs:
   flate:
@@ -45,6 +49,29 @@ jobs:
           MISE_GITHUB_TOKEN: ${{ github.token }}
         run: mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate test
 
+  talos:
+    name: Talos
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+          install: false
+
+      # Generates its own secrets bundle, so no 1Password access is needed here
+      - name: Validate Talos Configs
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: mise run --tool "talosctl@${TALOS_VERSION}" --tool "github:mitsuhiko/minijinja@${MINIJINJA_VERSION}" //talos:validate
+
   zizmor:
     name: Zizmor
     runs-on: ubuntu-latest
@@ -67,6 +94,7 @@ jobs:
     name: Build Success
     needs:
       - flate
+      - talos
       - zizmor
     runs-on: ubuntu-latest
     permissions: {}
