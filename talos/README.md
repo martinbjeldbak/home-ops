@@ -78,6 +78,10 @@ overrides exist today.
   worker, create `nodes/workers/<node>.yaml.j2` and `workers.yaml.j2`. `workers.yaml.j2` needs
   `machine: { type: worker }` and a `KubeAPIServerCAConfig` that lists the cluster CA certificate
   under `acceptedCAs`.
+- Talos deletes every directory in `/etc/cri/conf.d/hosts` that it did not create, so a mirror
+  configuration written there by something else does not survive a reboot. The registry mirrors for
+  spegel are `RegistryMirrorConfig` documents in `cluster.yaml.j2`, and spegel runs with
+  `containerdMirrorAdd: false` so it does not write its own.
 - `talosctl` must be at least as new as the node's config format: the 1.15 machine config documents
   are rejected by a 1.14 client with `not registered`. The repo pins both `talosctl` and
   `minijinja-cli` in `.mise.toml`, so `mise run` always uses the right ones.
