@@ -31,6 +31,17 @@ kind: ScrapeConfig
 metadata:
   name: jetkvm
 spec:
+  # Each scrape costs the device one bcrypt comparison (~0.5s of CPU), so stay
+  # well clear of the 20s default. A wrong password here also burns the shared
+  # login rate limiter, which is keyed by the scraper's IP.
+  scrapeInterval: 60s
+  basicAuth:
+    username:
+      name: jetkvm-metrics-auth
+      key: username
+    password:
+      name: jetkvm-metrics-auth
+      key: password
   staticConfigs:
     - targets:
         - jetkvm-0.internal
