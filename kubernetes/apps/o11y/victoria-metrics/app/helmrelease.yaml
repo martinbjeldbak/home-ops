@@ -63,6 +63,16 @@ spec:
           spec:
             # The kube-scheduler quantile rules often have no samples
             expr: sum(vmalert_recording_rules_last_evaluation_samples{group!="kube-scheduler.rules"}) without(id) < 1
+        etcdDatabaseHighFragmentationRatio:
+          spec:
+            # Upstream asks for a defrag from 100MiB in use with 50% fragmentation,
+            # which is ordinary churn for a homelab etcd (~119MiB in use of a
+            # ~245MiB database, against a 2GiB quota). Only ask once there is a
+            # GiB of reclaimable space.
+            expr: |-
+              ((last_over_time(etcd_mvcc_db_total_size_in_use_in_bytes{job=~".*etcd.*"}[5m])
+              / last_over_time(etcd_mvcc_db_total_size_in_bytes{job=~".*etcd.*"}[5m])) < 0.5)
+              and (etcd_mvcc_db_total_size_in_use_in_bytes{job=~".*etcd.*"} > 1073741824)
     external:
       grafana:
         host: https://grafana.martinbjeldbak.com
