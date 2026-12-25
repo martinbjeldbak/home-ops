@@ -18,6 +18,7 @@ postinstall = "lefthook install"
 "aqua:charmbracelet/gum" = "latest"
 "aqua:evilmartians/lefthook" = "latest"
 "aqua:home-operations/flate" = "latest"
+"aqua:google/yamlfmt" = "latest"       # .lefthook.toml formats staged YAML
 "aqua:siderolabs/talos" = "1.15.0"
 "github:mitsuhiko/minijinja" = "3.1.0"
 
