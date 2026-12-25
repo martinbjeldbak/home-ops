@@ -12,6 +12,8 @@ talosconfig
 *.agekey
 *.pub
 *.key
+# direnv
+.direnv/
 # Private
 .private
 .bin
