@@ -29,12 +29,64 @@ spec:
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: ScrapeConfig
 metadata:
-  name: jetkvm
+  name: jetkvm-0
 spec:
+  # basicAuth is per scrape config, not per target, so each device gets its own
+  # config to keep its own password. Scrapes are also spaced out: one scrape costs
+  # the device a bcrypt comparison (~0.5s of its CPU), and a wrong password burns
+  # the login rate limiter it shares with the UI, keyed by the scraper's IP.
+  scrapeInterval: 60s
+  basicAuth:
+    username:
+      name: jetkvm-metrics-auth
+      key: username
+    password:
+      name: jetkvm-metrics-auth
+      key: jetkvm-0
   staticConfigs:
     - targets:
         - jetkvm-0.internal
+  relabelings:
+    - targetLabel: job
+      replacement: jetkvm
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/scrapeconfig_v1alpha1.json
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: jetkvm-1
+spec:
+  scrapeInterval: 60s
+  basicAuth:
+    username:
+      name: jetkvm-metrics-auth
+      key: username
+    password:
+      name: jetkvm-metrics-auth
+      key: jetkvm-1
+  staticConfigs:
+    - targets:
         - jetkvm-1.internal
+  relabelings:
+    - targetLabel: job
+      replacement: jetkvm
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/scrapeconfig_v1alpha1.json
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: jetkvm-2
+spec:
+  scrapeInterval: 60s
+  basicAuth:
+    username:
+      name: jetkvm-metrics-auth
+      key: username
+    password:
+      name: jetkvm-metrics-auth
+      key: jetkvm-2
+  staticConfigs:
+    - targets:
         - jetkvm-2.internal
   relabelings:
     - targetLabel: job
