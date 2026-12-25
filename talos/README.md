@@ -83,9 +83,8 @@ overrides exist today.
   spegel are `RegistryMirrorConfig` documents in `cluster.yaml.j2`, and spegel runs with
   `containerdMirrorAdd: false` so it does not write its own.
 - `talosctl` must be at least as new as the node's config format: the 1.15 machine config documents
-  are rejected by a 1.14 client with `not registered`. CI pins `TALOS_VERSION` and
-  `MINIJINJA_VERSION` for this reason; locally, put matching `talosctl` and `minijinja-cli` on your
-  PATH.
+  are rejected by a 1.14 client with `not registered`. The repo pins both `talosctl` and
+  `minijinja-cli` in `.mise/config.toml`, so `mise run` always uses the right ones.
 
 ## Common tasks
 
