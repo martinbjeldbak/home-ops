@@ -32,10 +32,10 @@ metadata:
   name: jetkvm-0
 spec:
   # basicAuth is per scrape config, not per target, so each device gets its own
-  # config to keep its own password. Scrapes are also spaced out: one scrape costs
-  # the device a bcrypt comparison (~0.5s of its CPU), and a wrong password burns
-  # the login rate limiter it shares with the UI, keyed by the scraper's IP.
-  scrapeInterval: 60s
+  # config to keep its own password. One scrape costs the device a bcrypt
+  # comparison (~0.5s of its CPU), so the interval matters: the vmagent spec pins
+  # every target to 20s with minScrapeInterval/maxScrapeInterval, and setting a
+  # longer one here is a no-op until that clamp is relaxed.
   basicAuth:
     username:
       name: jetkvm-metrics-auth
@@ -56,7 +56,6 @@ kind: ScrapeConfig
 metadata:
   name: jetkvm-1
 spec:
-  scrapeInterval: 60s
   basicAuth:
     username:
       name: jetkvm-metrics-auth
@@ -77,7 +76,6 @@ kind: ScrapeConfig
 metadata:
   name: jetkvm-2
 spec:
-  scrapeInterval: 60s
   basicAuth:
     username:
       name: jetkvm-metrics-auth
