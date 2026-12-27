@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/new-usemame/calibre-web-nextgen
-              tag: v4.1.101@sha256:c0e27c802baeb9328f98aad474da60e88fe9888bdfe12e473676e83910bbdc63
+              tag: v4.1.107@sha256:58686975263c513d45ab81621ae251ecdf7053279920bbd73efce055bc8cf3b3
             env:
               TZ: Australia/Sydney
               PUID: 1000
