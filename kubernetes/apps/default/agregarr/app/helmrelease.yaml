@@ -16,6 +16,7 @@ spec:
     controllers:
       agregarr:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -58,7 +59,6 @@ spec:
               readOnlyRootFilesystem: true
               capabilities: {drop: ["ALL"]}
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               accessMode: ReadWriteOnce

@@ -16,6 +16,7 @@ spec:
     controllers:
       scrypted:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         pod:
@@ -57,7 +58,6 @@ spec:
               limits:
                 memory: 8192Mi
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               accessMode: ReadWriteOnce

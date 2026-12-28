@@ -16,6 +16,7 @@ spec:
     controllers:
       prowlarr:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -59,7 +60,6 @@ spec:
               limits:
                 memory: 512Mi
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               accessMode: ReadWriteOnce

@@ -16,6 +16,7 @@ spec:
     controllers:
       icloudpd:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -51,7 +52,6 @@ spec:
               requests:
                 cpu: 10m
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config-cache
               accessMode: ReadWriteOnce

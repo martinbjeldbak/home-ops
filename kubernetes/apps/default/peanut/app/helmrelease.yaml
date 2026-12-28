@@ -16,6 +16,7 @@ spec:
     controllers:
       peanut:
         type: statefulset
+        strategy: Recreate
         containers:
           app:
             image:
@@ -37,7 +38,6 @@ spec:
               limits:
                 memory: 256Mi
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               accessMode: ReadWriteOnce
