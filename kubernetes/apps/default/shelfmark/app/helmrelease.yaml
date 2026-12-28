@@ -16,6 +16,7 @@ spec:
     controllers:
       shelfmark:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -88,7 +89,6 @@ spec:
               limits:
                 memory: 2Gi
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               accessMode: ReadWriteOnce

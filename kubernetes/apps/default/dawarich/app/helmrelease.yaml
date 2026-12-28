@@ -16,6 +16,7 @@ spec:
     controllers:
       dawarich:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -96,7 +97,6 @@ spec:
               capabilities: { drop: ["ALL"] }
               readOnlyRootFilesystem: true
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: data
               accessMode: ReadWriteOnce

@@ -16,6 +16,7 @@ spec:
     controllers:
       plex:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -57,7 +58,6 @@ spec:
               limits:
                 memory: 16Gi
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               accessMode: ReadWriteOnce

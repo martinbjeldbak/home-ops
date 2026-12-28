@@ -20,6 +20,7 @@ spec:
     controllers:
       photon:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -57,7 +58,6 @@ spec:
               limits:
                 memory: 10Gi
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: data
               accessMode: ReadWriteOnce

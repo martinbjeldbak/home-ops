@@ -16,6 +16,7 @@ spec:
     controllers:
       paperless:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -93,7 +94,6 @@ spec:
               runAsUser: 65534
               runAsGroup: 65534
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: data
               accessMode: ReadWriteOnce

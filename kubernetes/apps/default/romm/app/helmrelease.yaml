@@ -16,6 +16,7 @@ spec:
     controllers:
       romm:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -78,7 +79,6 @@ spec:
               readOnlyRootFilesystem: false
               capabilities: { drop: ["ALL"] }
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: data
               accessMode: ReadWriteOnce
