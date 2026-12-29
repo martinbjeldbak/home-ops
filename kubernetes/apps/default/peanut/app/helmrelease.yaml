@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: brandawg93/peanut
-              tag: 6.4.0@sha256:43cfdfc87d086ba719d6710b14d4d203997fb578697fe864d401f85e9ef4dd43
+              tag: 6.5.0@sha256:5019a89ef5d8757808f079726e35625dc88ab8d1cbd7b14ffcc7e79b9bac1ddb
             env:
               TZ: Australia/Sydney
               WEB_PORT: &port 8080
