@@ -11,6 +11,7 @@ configMapGenerator:
       - session.yaml=./blueprints/session.yaml
       - scopes.yaml=./blueprints/scopes.yaml
       - groups.yaml=./blueprints/groups.yaml
+      - audiobookshelf.yaml=./blueprints/audiobookshelf.yaml
       - calibre-web.yaml=./blueprints/calibre-web.yaml
       - dawarich.yaml=./blueprints/dawarich.yaml
       - immich.yaml=./blueprints/immich.yaml
