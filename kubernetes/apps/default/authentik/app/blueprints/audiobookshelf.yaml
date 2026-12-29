@@ -53,3 +53,10 @@ entries:
       meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/audiobookshelf.svg
       meta_description: Audiobook and podcast library
       open_in_new_tab: false
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !Find [authentik_core.application, [slug, audiobookshelf]]
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, Audiobookshelf Users]]
