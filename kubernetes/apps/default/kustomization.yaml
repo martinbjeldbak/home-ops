@@ -12,6 +12,7 @@ resources:
   - ./acestream-http-proxy/ks.yaml
   - ./agregarr/ks.yaml
   - ./atuin/ks.yaml
+  - ./audiobookshelf/ks.yaml
   - ./authentik/ks.yaml
   - ./autobrr/ks.yaml
   - ./bazarr/ks.yaml
