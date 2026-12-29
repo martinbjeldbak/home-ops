@@ -105,15 +105,15 @@ spec:
         hostnames:
           - "{{ .Release.Name }}.martinbjeldbak.com"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
     persistence:
-      media:
+      audiobooks:
         type: nfs
         server: alderaan.internal
-        path: /volume1/data/media
+        path: /volume1/data/media/audiobooks
         globalMounts:
-          - path: /media
+          - path: /audiobooks
             readOnly: true
       tmp:
         type: emptyDir
