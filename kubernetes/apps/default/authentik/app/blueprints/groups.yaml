@@ -10,6 +10,9 @@ metadata:
 # Authentik itself and deliberately omitted here.
 entries:
   - model: authentik_core.group
+    identifiers: {name: Audiobookshelf Users}
+    attrs: {name: Audiobookshelf Users, is_superuser: false}
+  - model: authentik_core.group
     identifiers: {name: Calibre-Web Users}
     attrs: {name: Calibre-Web Users, is_superuser: false}
   - model: authentik_core.group
