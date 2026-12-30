@@ -39,6 +39,7 @@ spec:
               TZ: Australia/Sydney
               SESSION_COOKIE_SECURE: true
               CALIBRE_WEB_URL: https://calibre.martinbjeldbak.com
+              AUDIOBOOK_LIBRARY_URL: https://audiobookshelf.martinbjeldbak.com
               INGEST_DIR: /books
               DESTINATION_AUDIOBOOK: /data/media/audiobooks
               PROWLARR_ENABLED: true
