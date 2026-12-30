@@ -1,4 +1,3 @@
----
 # yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -41,6 +40,7 @@ spec:
               SESSION_COOKIE_SECURE: true
               CALIBRE_WEB_URL: https://calibre.martinbjeldbak.com
               INGEST_DIR: /books
+              DESTINATION_AUDIOBOOK: /data/media/audiobooks
               PROWLARR_ENABLED: true
               PROWLARR_URL: http://prowlarr.default.svc.cluster.local
               PROWLARR_TORRENT_CLIENT: qbittorrent
