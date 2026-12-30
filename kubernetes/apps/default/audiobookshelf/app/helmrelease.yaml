@@ -97,10 +97,6 @@ spec:
             port: *port
     route:
       app:
-        annotations:
-          gatus.home-operations.com/endpoint: |-
-            conditions: ["[STATUS] == 200"]
-            path: /healthcheck
         hostnames:
           - "{{ .Release.Name }}.martinbjeldbak.com"
         parentRefs:
