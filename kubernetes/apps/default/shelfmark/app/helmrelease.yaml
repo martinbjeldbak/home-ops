@@ -42,8 +42,6 @@ spec:
               AUDIOBOOK_LIBRARY_URL: https://audiobookshelf.martinbjeldbak.com
               INGEST_DIR: /books
               DESTINATION_AUDIOBOOK: /audiobooks
-              LIBRARY_CHECK_CALIBRE_ENABLED: true
-              CALIBRE_LIBRARY_DB_PATH: /calibre-library/metadata.db
               PROWLARR_ENABLED: true
               PROWLARR_URL: http://prowlarr.default.svc.cluster.local
               PROWLARR_TORRENT_CLIENT: qbittorrent
@@ -141,13 +139,6 @@ spec:
         path: /volume1/data/media/audiobooks
         globalMounts:
           - path: /audiobooks
-      calibre-library:
-        type: nfs
-        server: alderaan.internal
-        path: /volume1/data/media/books
-        globalMounts:
-          - path: /calibre-library
-            readOnly: true
       tmpfs:
         type: emptyDir
         globalMounts:
