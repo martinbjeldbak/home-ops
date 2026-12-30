@@ -114,6 +114,13 @@ spec:
         globalMounts:
           - path: /audiobooks
             readOnly: false
+      podcasts:
+        type: nfs
+        server: alderaan.internal
+        path: /volume1/data/media/podcasts
+        globalMounts:
+          - path: /podcasts
+            readOnly: false
       tmp:
         type: emptyDir
         globalMounts:
