@@ -109,7 +109,7 @@ spec:
         hostnames:
           - "{{ .Release.Name }}.martinbjeldbak.com"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
     persistence:
       tmp:
