@@ -34,6 +34,10 @@ spec:
               OIDC_DISCOVERY_URL: "https://auth.martinbjeldbak.com/application/o/{{ .Release.Name }}/.well-known/openid-configuration"
               OIDC_ONLY: "true"
               OIDC_DISPLAY_NAME: Authentik
+              # Paperless, Immich, Dawarich and webhooks resolve to LAN addresses
+              ALLOW_INTERNAL_NETWORK: "true"
+              # Headroom for booking confirmations with several bookings
+              LLM_MAX_OUTPUT_TOKENS: "8192"
               SMTP_PORT: "25"
               SMTP_FROM: "TREK <trek@martinbjeldbak.com>"
             envFrom:
