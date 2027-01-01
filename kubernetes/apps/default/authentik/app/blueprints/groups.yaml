@@ -1,4 +1,3 @@
----
 # yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
 version: 1
 metadata:
@@ -40,3 +39,6 @@ entries:
   - model: authentik_core.group
     identifiers: {name: Synology Users}
     attrs: {name: Synology Users, is_superuser: false}
+  - model: authentik_core.group
+    identifiers: {name: TREK Users}
+    attrs: {name: TREK Users, is_superuser: false}
