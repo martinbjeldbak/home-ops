@@ -34,7 +34,6 @@ spec:
               OIDC_DISCOVERY_URL: "https://auth.martinbjeldbak.com/application/o/{{ .Release.Name }}/.well-known/openid-configuration"
               OIDC_ONLY: "true"
               OIDC_DISPLAY_NAME: Authentik
-              SMTP_HOST: smtp-relay.default.svc.cluster.local
               SMTP_PORT: "25"
               SMTP_FROM: "TREK <trek@martinbjeldbak.com>"
             envFrom:
