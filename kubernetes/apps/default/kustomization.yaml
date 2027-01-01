@@ -1,12 +1,9 @@
----
 # yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: default
-
 components:
   - ../../components/alerts
-
 resources:
   - ./namespace.yaml
   - ./acestream-http-proxy/ks.yaml
@@ -49,3 +46,4 @@ resources:
   - ./syncthing/ks.yaml
   - ./tautulli/ks.yaml
   - ./thelounge/ks.yaml
+  - ./trek/ks.yaml

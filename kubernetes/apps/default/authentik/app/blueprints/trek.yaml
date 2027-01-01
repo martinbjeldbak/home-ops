@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+version: 1
+metadata:
+  name: TREK OAuth2 Provider and Application
+context:
+  authorization_flow: &authorization_flow !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+  invalidation_flow: &invalidation_flow !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+  property_mappings: &property_mappings
+    # Built-in OpenID scopes, referenced by name (not scope_name) because
+    # scopes.yaml adds a second mapping that reuses the "email" scope_name.
+    - !Find [authentik_providers_oauth2.scopemapping, [name, "authentik default OAuth Mapping: OpenID 'openid'"]]
+    - !Find [authentik_providers_oauth2.scopemapping, [name, "authentik default OAuth Mapping: OpenID 'profile'"]]
+    # Replaces the default "email" scope with the variant that adds email_verified (see scopes.yaml)
+    - !Find [authentik_providers_oauth2.scopemapping, [name, "ROMM & Dawarich email_verified fix"]]
+  signing_key: &signing_key !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+entries:
+  - model: authentik_providers_oauth2.oauth2provider
+    identifiers:
+      name: Provider for TREK
+    attrs:
+      name: Provider for TREK
+      authorization_flow: *authorization_flow
+      invalidation_flow: *invalidation_flow
+      client_type: confidential
+      client_id: !Env TREK_CLIENT_ID
+      client_secret: !Env TREK_CLIENT_SECRET
+      redirect_uris:
+        - url: https://trek.martinbjeldbak.com/api/auth/oidc/callback
+          matching_mode: strict
+      grant_types:
+        - authorization_code
+        - refresh_token
+      property_mappings: *property_mappings
+      signing_key: *signing_key
+  - model: authentik_core.application
+    identifiers:
+      slug: trek
+    attrs:
+      name: TREK
+      slug: trek
+      provider: !Find [authentik_providers_oauth2.oauth2provider, [name, Provider for TREK]]
+      policy_engine_mode: any
+      group: Productivity
+      meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/trek.svg
+      meta_description: Self-hosted travel planner
+      open_in_new_tab: false
